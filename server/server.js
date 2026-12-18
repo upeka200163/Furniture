@@ -11,6 +11,7 @@ import orderRoutes from './routes/orderRoutes.js'
 import newsletterRoutes from './routes/newsletterRoutes.js'
 import reviewRoutes from './routes/reviewRoutes.js'
 import couponRoutes from './routes/couponRoutes.js'
+import inquiryRoutes from './routes/inquiryRoutes.js'
 
 const app=express()
 app.use(helmet())
@@ -25,6 +26,7 @@ app.use('/api/orders',orderRoutes)
 app.use('/api/newsletter',newsletterRoutes)
 app.use('/api/reviews',reviewRoutes)
 app.use('/api/coupons',couponRoutes)
+app.use('/api/inquiries',inquiryRoutes)
 
 app.get('/api/health',(req,res)=>res.json({status:'ok',service:'Modern Living API'}))
 app.use((err,req,res,next)=>{console.error(err);res.status(err.status||500).json({message:process.env.NODE_ENV==='production'?'Server error.':err.message||'Server error.'})})
