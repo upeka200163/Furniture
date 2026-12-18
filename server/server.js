@@ -9,6 +9,7 @@ import authRoutes from './routes/authRoutes.js'
 import productRoutes from './routes/productRoutes.js'
 import orderRoutes from './routes/orderRoutes.js'
 import newsletterRoutes from './routes/newsletterRoutes.js'
+import reviewRoutes from './routes/reviewRoutes.js'
 
 const app=express()
 app.use(helmet())
@@ -21,6 +22,7 @@ app.use('/api/auth',rateLimit({windowMs:15*60*1000,max:100,standardHeaders:true,
 app.use('/api/products',productRoutes)
 app.use('/api/orders',orderRoutes)
 app.use('/api/newsletter',newsletterRoutes)
+app.use('/api/reviews',reviewRoutes)
 
 app.get('/api/health',(req,res)=>res.json({status:'ok',service:'Modern Living API'}))
 app.use((err,req,res,next)=>{console.error(err);res.status(err.status||500).json({message:process.env.NODE_ENV==='production'?'Server error.':err.message||'Server error.'})})
