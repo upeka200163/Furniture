@@ -1,0 +1,3 @@
+import { Link, useLocation } from 'react-router-dom'
+import { useAuth } from '../context/AuthContext'
+export default function Account(){const {user}=useAuth(),loc=useLocation();return <main className="section page-content"><p className="eyebrow">YOUR SPACE</p><h1>My <em>account.</em></h1>{loc.state?.orderPlaced&&<p className="success-message">Your order has been placed successfully.</p>}<div className="account-card"><div className="avatar">{user?.name?.[0]?.toUpperCase()}</div><div><h2>Welcome, {user?.name}</h2><p>{user?.email}</p><p className="role-label">{user?.role}</p><Link className="btn outline" to="/orders">View my orders</Link></div></div></main>}
