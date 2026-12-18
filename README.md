@@ -1,44 +1,338 @@
-# Modern Living — Furniture E-Commerce (React + Node + MongoDB)
+# Modern Living – Furniture E-Commerce Platform
 
-## Features
-- React/Vite storefront, product catalogue and details, cart and wishlist.
-- Customer authentication and protected customer/admin routes.
-- MongoDB-backed products, orders and stock reservation.
-- Checkout with Cash on Delivery or PayHere hosted checkout.
-- PayHere server-to-server notification signature verification before marking orders Paid.
-- Email password reset with one-time 6-digit code (10-minute expiry).
-- Admin product/order management.
+A modern, full-stack furniture e-commerce platform built with **React, Node.js, Express.js, and MongoDB**. Modern Living provides customers with a seamless online shopping experience, secure authentication, convenient checkout options, and an intuitive product browsing interface.
 
-## Requirements
-Node.js 18+ (20 LTS recommended), npm, MongoDB local or Atlas.
+The platform also includes an administrative dashboard for managing products, orders, and inventory.
 
-## Setup
-1. Extract the ZIP and open the `Furniture-FullStack` folder in VS Code.
-2. Run `npm install` from the project root.
-3. Copy `server/.env.example` to `server/.env`.
-4. Set `MONGO_URI` and a long random `JWT_SECRET`.
-5. Configure SMTP values to enable password reset email.
-6. Configure PayHere sandbox Merchant ID and Merchant Secret.
-7. Run `npm run dev`; open `http://localhost:5173`.
+---
 
-## PayHere setup
-- Create/use a PayHere merchant account and enable Sandbox testing.
-- In PayHere Integrations, register the exact public website domain and obtain the Merchant Secret for that domain.
-- Set `PAYHERE_MERCHANT_ID`, `PAYHERE_MERCHANT_SECRET`, `PAYHERE_SANDBOX=true`.
-- Deploy the API to a publicly reachable HTTPS URL and set `SERVER_PUBLIC_URL` to that API origin. PayHere cannot call a localhost notify URL.
-- Set `CLIENT_URL` to the public frontend URL (comma-separated allowed origins are supported by the API).
-- The callback endpoint is `POST /api/orders/payhere/notify`.
-- After verified callback status code `2` and amount/currency checks, the order becomes Paid. Do not mark paid from the browser return URL.
-- For live payments, change `PAYHERE_SANDBOX=false` only after PayHere approves the production domain and you install the live Merchant Secret.
+## Project Overview
 
-## Password reset email
-Set `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASS` and `SMTP_FROM`. For Gmail, use an App Password (not your normal account password) and enable 2-step verification. Reset codes expire in 10 minutes and are stored hashed.
+**Modern Living** is designed to simplify online furniture shopping through a responsive storefront and a robust backend architecture.
 
-## Admin account
-Register a normal account, then have a trusted database administrator change its `role` to `admin` in MongoDB. Sign out and sign in again. Never expose public admin registration.
+Customers can explore furniture collections, manage their shopping carts and wishlists, create accounts, and place orders using Cash on Delivery or PayHere online payments.
 
-## Important notes
-- This is a development starter, not a production-certified store. Configure real credentials, HTTPS, public callback URL and test in PayHere Sandbox before accepting real payments.
-- PayHere callback requires a publicly accessible API; it will not reach localhost.
-- Payment/order flows should receive full end-to-end tests in a deployed staging environment. Failed-payment stock restoration and order lifecycle should be monitored.
-- Never commit `server/.env`; it is excluded from this ZIP and ignored by Git.
+Administrators can manage products, monitor orders, and maintain inventory through protected administrative functionality.
+
+## Key Features
+
+### Customer Features
+- User registration and secure login.
+- Protected customer accounts and authentication.
+- Browse and explore furniture collections.
+- View detailed product information.
+- Add products to shopping cart.
+- Manage wishlist items.
+- Secure checkout process.
+- Cash on Delivery (COD) payment option.
+- PayHere online payment integration.
+- Email-based password reset.
+- Order and stock management.
+
+### Admin Features
+- Protected administrator access.
+- Product management.
+- Order management.
+- Inventory and stock management.
+- Customer order monitoring.
+
+### Payment & Security
+- PayHere hosted checkout integration.
+- PayHere server-to-server payment notification verification.
+- Payment signature validation.
+- Order amount and currency verification.
+- JWT-based authentication.
+- Protected customer and admin routes.
+- Password reset using a one-time 6-digit verification code.
+- Password reset codes expire after 10 minutes.
+
+---
+
+## Technology Stack
+
+| Category | Technologies |
+|---|---|
+| Frontend | React.js, Vite |
+| Backend | Node.js, Express.js |
+| Database | MongoDB |
+| Authentication | JSON Web Token (JWT) |
+| Payments | PayHere Payment Gateway |
+| Email Service | SMTP / Nodemailer |
+| Package Manager | npm |
+| Development Tools | Visual Studio Code, Git, GitHub |
+
+---
+
+## Project Structure
+
+```text
+Furniture-FullStack/
+│
+├── client/
+│   ├── public/
+│   ├── src/
+│   ├── package.json
+│   └── ...
+│
+├── server/
+│   ├── controllers/
+│   ├── models/
+│   ├── routes/
+│   ├── middleware/
+│   ├── .env.example
+│   ├── package.json
+│   └── ...
+│
+├── package.json
+├── package-lock.json
+├── .gitignore
+└── README.md
+```
+
+---
+
+## System Requirements
+
+Before running the project, ensure that you have installed:
+
+- Node.js 18 or later (Node.js 20 LTS recommended).
+- npm (included with Node.js).
+- MongoDB Community Server or MongoDB Atlas.
+- Visual Studio Code (recommended).
+- Git (optional).
+
+---
+
+## Installation & Setup
+
+### 1. Clone the Repository
+
+```bash
+git clone YOUR_GITHUB_REPOSITORY_URL
+```
+
+Alternatively, download and extract the project ZIP file.
+
+### 2. Open the Project
+
+Open the main `Furniture-FullStack` directory in Visual Studio Code.
+
+### 3. Install Root Dependencies
+
+```bash
+npm install
+```
+
+### 4. Install Backend Dependencies
+
+```bash
+cd server
+npm install
+```
+
+### 5. Install Frontend Dependencies
+
+```bash
+cd ../client
+npm install
+```
+
+### 6. Configure Environment Variables
+
+Navigate to the `server` directory.
+
+Copy `.env.example` and create a new file named `.env`.
+
+Configure the required environment variables:
+
+```env
+PORT=5000
+NODE_ENV=development
+
+MONGO_URI=mongodb://127.0.0.1:27017/modern_living
+
+JWT_SECRET=YOUR_LONG_RANDOM_SECRET
+
+CLIENT_URL=http://localhost:5173
+SERVER_PUBLIC_URL=https://your-public-api-domain.com
+```
+
+Add your actual SMTP and PayHere sandbox credentials when configuring those services.
+
+**Important:** Never upload your `.env` file or private credentials to GitHub.
+
+### 7. Start MongoDB
+
+Ensure that your MongoDB Community Server is installed and running.
+
+The default local database connection is:
+
+```text
+mongodb://127.0.0.1:27017/modern_living
+```
+
+### 8. Run the Application
+
+Return to the project root directory:
+
+```bash
+cd ..
+```
+
+Start the development servers:
+
+```bash
+npm run dev
+```
+
+Open the frontend in your browser:
+
+**Frontend:** http://localhost:5173
+
+**Backend:** http://localhost:5000
+
+---
+
+## PayHere Payment Gateway Configuration
+
+Modern Living supports online payments through the PayHere hosted checkout system.
+
+### Sandbox Configuration
+
+1. Create or access a PayHere merchant account.
+2. Enable Sandbox testing.
+3. Register the appropriate website domain.
+4. Obtain the Sandbox Merchant ID and Merchant Secret.
+5. Configure the following environment variables:
+
+```env
+PAYHERE_MERCHANT_ID=YOUR_MERCHANT_ID
+PAYHERE_MERCHANT_SECRET=YOUR_MERCHANT_SECRET
+PAYHERE_SANDBOX=true
+```
+
+### Payment Notification
+
+The backend uses the following notification endpoint:
+
+```text
+POST /api/orders/payhere/notify
+```
+
+PayHere requires a publicly accessible HTTPS API endpoint to deliver payment notifications.
+
+**Note:** PayHere cannot send notifications directly to a localhost API URL.
+
+The system verifies the payment notification signature, payment status, amount, and currency before marking an order as paid.
+
+The browser return URL alone is never treated as proof of successful payment.
+
+---
+
+## Email Password Reset Configuration
+
+The application supports password recovery through email verification.
+
+Configure the following SMTP environment variables:
+
+```env
+SMTP_HOST=YOUR_SMTP_HOST
+SMTP_PORT=587
+SMTP_SECURE=false
+SMTP_USER=YOUR_EMAIL_ADDRESS
+SMTP_PASS=YOUR_EMAIL_APP_PASSWORD
+SMTP_FROM=YOUR_EMAIL_ADDRESS
+```
+
+For Gmail:
+- Enable 2-Step Verification.
+- Generate a Google App Password.
+- Use the App Password instead of your regular Gmail password.
+
+Password reset codes are:
+- Six digits long.
+- Valid for 10 minutes.
+- Stored in hashed form.
+
+---
+
+## Administrator Account Setup
+
+For security reasons, public administrator registration is not enabled.
+
+To create an administrator account:
+
+1. Register a normal customer account.
+2. Ask a trusted database administrator to update the account's `role` field to `admin` in MongoDB.
+3. Sign out of the application.
+4. Sign in again to access the administrator functionality.
+
+Never expose administrator registration or database credentials publicly.
+
+---
+
+## Security Considerations
+
+- Keep all environment variables private.
+- Use a strong, randomly generated JWT secret.
+- Never commit `.env` files to GitHub.
+- Use HTTPS in deployed environments.
+- Validate and verify PayHere payment notifications on the backend.
+- Protect administrator routes.
+- Use PayHere Sandbox for testing before enabling live payments.
+- Configure secure SMTP credentials.
+
+---
+
+## Testing & Deployment
+
+This repository is a development starter project and is not yet production-certified.
+
+Before production deployment:
+
+- Test customer registration and authentication.
+- Test product browsing and cart operations.
+- Test checkout and order creation.
+- Verify successful and failed PayHere Sandbox payments.
+- Test stock reservation and restoration.
+- Test password reset email delivery.
+- Validate administrator permissions.
+- Deploy the backend with a publicly accessible HTTPS URL.
+- Configure the frontend and backend production environment variables.
+
+Monitor payment notifications and order lifecycle events after deployment.
+
+---
+
+## Future Enhancements
+
+Potential improvements include:
+
+- Product reviews and ratings.
+- Advanced product filtering and search.
+- Customer order tracking.
+- Online payment history.
+- Discount codes and promotional offers.
+- Enhanced admin analytics dashboard.
+- Product recommendations.
+- Improved mobile shopping experience.
+
+---
+
+## License
+
+This project is developed for educational and development purposes.
+
+A suitable open-source license can be added before public distribution.
+
+---
+
+## Developer
+
+**Modern Living – Furniture E-Commerce Platform**
+
+Full-Stack Web Application Development
+
+**Technologies:** React.js | Node.js | Express.js | MongoDB | PayHere
+
+**Repository:** YOUR_GITHUB_REPOSITORY_URL
