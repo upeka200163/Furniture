@@ -32,7 +32,7 @@ export default function Navbar() {
   const [query, setQuery] = useState('')
   const [accountOpen, setAccountOpen] = useState(false)
 
-  const { cart, wishlist, products = [] } = useShop()
+  const { cartCount, wishlist, products = [] } = useShop()
   const { user, signOut } = useAuth()
   const { pathname } = useLocation()
   const nav = useNavigate()
@@ -40,7 +40,6 @@ export default function Navbar() {
   const searchInputRef = useRef(null)
   const accountRef = useRef(null)
 
-  const count = cart.reduce((n, x) => n + x.qty, 0)
   const close = () => {
     setOpen(false)
     setAccountOpen(false)
@@ -224,7 +223,7 @@ export default function Navbar() {
           <Link className="bag-link" to="/cart" aria-label="Shopping bag">
             <ShoppingBag size={15} strokeWidth={1.8} />
             <span className="bag-label">Bag</span>
-            <span className="bag-count">{count}</span>
+            <span className="bag-count">{cartCount}</span>
           </Link>
 
           <button

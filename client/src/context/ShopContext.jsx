@@ -76,6 +76,17 @@ export function ShopProvider({ children }) {
   )
 
   const total = cartItems.reduce((sum, x) => sum + Number(x.product.price) * x.qty, 0)
+  const cartCount = cartItems.reduce((sum, x) => sum + x.qty, 0)
+
+  // Clean up stale/deleted product IDs from localStorage once API products load
+  useEffect(() => {
+    if (loadingProducts || !products.length) return
+    const validIds = new Set(products.map((p) => String(p._id)))
+    setCart((old) => {
+      const cleaned = old.filter((x) => validIds.has(String(x.id)))
+      return cleaned.length === old.length ? old : cleaned
+    })
+  }, [products, loadingProducts])
 
   return (
     <ShopContext.Provider
@@ -84,6 +95,7 @@ export function ShopProvider({ children }) {
         loadingProducts,
         cart,
         cartItems,
+        cartCount,
         total,
         wishlist,
         addToCart,
