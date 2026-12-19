@@ -1,54 +1,77 @@
-# Modern Living – Furniture E-Commerce Platform
 
-A modern, full-stack furniture e-commerce platform built with **React, Node.js, Express.js, and MongoDB**. Modern Living provides customers with a seamless online shopping experience, secure authentication, convenient checkout options, and an intuitive product browsing interface.
+<div align="center">
 
-The platform also includes an administrative dashboard for managing products, orders, and inventory.
+# MODERN LIVING
+### Furniture & Home Décor E-Commerce Platform
+
+**Transform Your Space. Elevate Your Lifestyle.**
+
+A modern full-stack furniture e-commerce platform designed to deliver a seamless online shopping experience.
+
+[![Live Website](https://img.shields.io/badge/Live%20Website-Visit%20Now-2F6F62?style=for-the-badge)](https://modernlivin.netlify.app/)
+[![GitHub Repository](https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge&logo=github)](https://github.com/upeka200163/Furniture)
+[![React](https://img.shields.io/badge/Frontend-React-61DAFB?style=for-the-badge&logo=react)](https://react.dev/)
+[![Node.js](https://img.shields.io/badge/Backend-Node.js-339933?style=for-the-badge&logo=nodedotjs)](https://nodejs.org/)
+[![MongoDB](https://img.shields.io/badge/Database-MongoDB-47A248?style=for-the-badge&logo=mongodb)](https://www.mongodb.com/)
+
+### 🌐 Live Website
+https://modernlivin.netlify.app/
+
+</div>
 
 ---
 
-## Project Overview
+## 📌 About the Project
 
-**Modern Living** is designed to simplify online furniture shopping through a responsive storefront and a robust backend architecture.
+**Modern Living** is a modern full-stack furniture e-commerce web application developed to provide customers with a convenient and user-friendly online shopping experience.
 
-Customers can explore furniture collections, manage their shopping carts and wishlists, create accounts, and place orders using Cash on Delivery or PayHere online payments.
+The platform allows customers to explore furniture collections, browse product categories, view detailed product information, manage shopping carts and wishlists, and place orders through convenient payment options.
 
-Administrators can manage products, monitor orders, and maintain inventory through protected administrative functionality.
+Built using React.js, Node.js, Express.js, and MongoDB, the application combines a responsive frontend with backend functionality, authentication, order management, and online payment integration.
 
-## Key Features
+The system also provides an administrative dashboard for managing products, customer orders, and inventory.
 
-### Customer Features
-- User registration and secure login.
-- Protected customer accounts and authentication.
-- Browse and explore furniture collections.
+## ✨ Key Features
+
+### 🛍️ Customer Features
+
+- Customer registration and secure login.
+- Protected customer accounts.
+- Browse furniture collections and categories.
 - View detailed product information.
-- Add products to shopping cart.
+- Product images and descriptions.
+- Add products to the shopping cart.
 - Manage wishlist items.
 - Secure checkout process.
-- Cash on Delivery (COD) payment option.
+- Cash on Delivery (COD).
 - PayHere online payment integration.
-- Email-based password reset.
-- Order and stock management.
+- Email-based password recovery.
+- Order and stock management functionality.
 
-### Admin Features
+### ⚙️ Admin Features
+
 - Protected administrator access.
 - Product management.
+- Add and manage furniture products.
 - Order management.
+- Monitor customer orders.
 - Inventory and stock management.
-- Customer order monitoring.
 
-### Payment & Security
-- PayHere hosted checkout integration.
-- PayHere server-to-server payment notification verification.
-- Payment signature validation.
-- Order amount and currency verification.
+### 🔐 Security & Payment Features
+
 - JWT-based authentication.
-- Protected customer and admin routes.
-- Password reset using a one-time 6-digit verification code.
-- Password reset codes expire after 10 minutes.
+- Protected customer and administrator routes.
+- PayHere hosted checkout integration.
+- Server-to-server payment notification verification.
+- Payment signature validation.
+- Payment amount and currency verification.
+- Six-digit password reset verification code.
+- Password reset code expiration after 10 minutes.
+- Hashed password reset codes.
 
 ---
 
-## Technology Stack
+## 🛠️ Technology Stack
 
 | Category | Technologies |
 |---|---|
@@ -56,32 +79,34 @@ Administrators can manage products, monitor orders, and maintain inventory throu
 | Backend | Node.js, Express.js |
 | Database | MongoDB |
 | Authentication | JSON Web Token (JWT) |
-| Payments | PayHere Payment Gateway |
-| Email Service | SMTP / Nodemailer |
+| Payment Gateway | PayHere |
+| Email Service | SMTP, Nodemailer |
 | Package Manager | npm |
-| Development Tools | Visual Studio Code, Git, GitHub |
+| Version Control | Git, GitHub |
+| Development Environment | Visual Studio Code |
 
 ---
 
-## Project Structure
+## 📂 Project Structure
 
 ```text
-Furniture-FullStack/
+Furniture/
+│
+├── .github/
+│   └── workflows/
 │
 ├── client/
 │   ├── public/
 │   ├── src/
-│   ├── package.json
-│   └── ...
+│   └── package.json
 │
 ├── server/
 │   ├── controllers/
+│   ├── middleware/
 │   ├── models/
 │   ├── routes/
-│   ├── middleware/
 │   ├── .env.example
-│   ├── package.json
-│   └── ...
+│   └── package.json
 │
 ├── package.json
 ├── package-lock.json
@@ -91,31 +116,31 @@ Furniture-FullStack/
 
 ---
 
-## System Requirements
+## 🚀 Installation & Setup
 
-Before running the project, ensure that you have installed:
+Follow these instructions to run Modern Living on your local machine.
+
+### 1. Prerequisites
+
+Make sure you have installed:
 
 - Node.js 18 or later (Node.js 20 LTS recommended).
-- npm (included with Node.js).
+- npm.
 - MongoDB Community Server or MongoDB Atlas.
+- Git.
 - Visual Studio Code (recommended).
-- Git (optional).
 
----
-
-## Installation & Setup
-
-### 1. Clone the Repository
+### 2. Clone the Repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/upeka200163/Furniture.git
 ```
 
-Alternatively, download and extract the project ZIP file.
+Navigate to the project directory:
 
-### 2. Open the Project
-
-Open the main `Furniture-FullStack` directory in Visual Studio Code.
+```bash
+cd Furniture
+```
 
 ### 3. Install Root Dependencies
 
@@ -137,13 +162,19 @@ cd ../client
 npm install
 ```
 
+Return to the root directory:
+
+```bash
+cd ..
+```
+
 ### 6. Configure Environment Variables
 
-Navigate to the `server` directory.
+Navigate to the `server` folder.
 
-Copy `.env.example` and create a new file named `.env`.
+Copy the `.env.example` file and create a new file named `.env`.
 
-Configure the required environment variables:
+Configure the environment variables:
 
 ```env
 PORT=5000
@@ -157,27 +188,35 @@ CLIENT_URL=http://localhost:5173
 SERVER_PUBLIC_URL=https://your-public-api-domain.com
 ```
 
-Add your actual SMTP and PayHere sandbox credentials when configuring those services.
+Add the required SMTP and PayHere configuration when setting up those services.
 
-**Important:** Never upload your `.env` file or private credentials to GitHub.
+**Important:** Never upload your `.env` file, passwords, JWT secrets, or payment credentials to GitHub.
 
 ### 7. Start MongoDB
 
-Ensure that your MongoDB Community Server is installed and running.
+Make sure MongoDB Community Server is installed and running.
 
-The default local database connection is:
+Default local MongoDB connection:
 
 ```text
 mongodb://127.0.0.1:27017/modern_living
 ```
 
-### 8. Run the Application
+You can also use MongoDB Atlas by configuring the appropriate connection string in your `.env` file.
 
-Return to the project root directory:
+### 8. Populate the Product Catalogue
+
+The project includes 30 sample furniture products across 7 categories.
+
+Run the following command from the project root:
 
 ```bash
-cd ..
+npm run seed
 ```
+
+The seed script adds missing sample products and updates matching products by name without deleting the rest of the product collection.
+
+### 9. Run the Application
 
 Start the development servers:
 
@@ -185,37 +224,16 @@ Start the development servers:
 npm run dev
 ```
 
-Open the frontend in your browser:
+Open the application in your browser:
 
-**Frontend:** http://localhost:5173
-
-**Backend:** http://localhost:5000
+| Service | URL |
+|---|---|
+| Frontend | http://localhost:5173 |
+| Backend | http://localhost:5000 |
 
 ---
 
-## Populate the Product Catalogue
-
-The included catalogue contains **30 sample products** across seven categories:
-
-| Category | Products |
-|---|---:|
-| Living | 5 |
-| Seating | 5 |
-| Tables | 4 |
-| Bedroom | 4 |
-| Storage | 4 |
-| Lighting | 4 |
-| Decor | 4 |
-
-After configuring `server/.env` and starting MongoDB, run this command once from the project root:
-
-```bash
-npm run seed
-```
-
-The seed command adds missing sample products and updates matching products by name. It does not delete the rest of your product collection. Product images use local assets or image URLs; an image fallback is shown if an external image cannot load.
-
-## PayHere Payment Gateway Configuration
+## 💳 PayHere Payment Gateway Integration
 
 Modern Living supports online payments through the PayHere hosted checkout system.
 
@@ -223,9 +241,8 @@ Modern Living supports online payments through the PayHere hosted checkout syste
 
 1. Create or access a PayHere merchant account.
 2. Enable Sandbox testing.
-3. Register the appropriate website domain.
-4. Obtain the Sandbox Merchant ID and Merchant Secret.
-5. Configure the following environment variables:
+3. Obtain your Sandbox Merchant ID and Merchant Secret.
+4. Configure the following variables inside `server/.env`.
 
 ```env
 PAYHERE_MERCHANT_ID=YOUR_MERCHANT_ID
@@ -233,27 +250,25 @@ PAYHERE_MERCHANT_SECRET=YOUR_MERCHANT_SECRET
 PAYHERE_SANDBOX=true
 ```
 
-### Payment Notification
-
-The backend uses the following notification endpoint:
+### Payment Notification Endpoint
 
 ```text
 POST /api/orders/payhere/notify
 ```
 
-PayHere requires a publicly accessible HTTPS API endpoint to deliver payment notifications.
+PayHere requires a publicly accessible HTTPS backend endpoint to deliver payment notifications.
 
-**Note:** PayHere cannot send notifications directly to a localhost API URL.
+A localhost API URL cannot receive PayHere server-to-server notifications.
 
-The system verifies the payment notification signature, payment status, amount, and currency before marking an order as paid.
+The backend verifies payment notification signatures, payment status, amount, and currency before an order is marked as paid.
 
-The browser return URL alone is never treated as proof of successful payment.
+**Note:** Use PayHere Sandbox for testing before configuring live payments.
 
 ---
 
-## Email Password Reset Configuration
+## 📧 Email Password Reset Configuration
 
-The application supports password recovery through email verification.
+The application supports email-based password recovery using a one-time verification code.
 
 Configure the following SMTP environment variables:
 
@@ -266,95 +281,127 @@ SMTP_PASS=YOUR_EMAIL_APP_PASSWORD
 SMTP_FROM=YOUR_EMAIL_ADDRESS
 ```
 
-For Gmail:
-- Enable 2-Step Verification.
-- Generate a Google App Password.
-- Use the App Password instead of your regular Gmail password.
+### Gmail Configuration
 
-Password reset codes are:
-- Six digits long.
-- Valid for 10 minutes.
-- Stored in hashed form.
+1. Enable Google 2-Step Verification.
+2. Generate a Google App Password.
+3. Configure the App Password in `SMTP_PASS`.
+4. Never use or expose your regular Gmail password.
+
+### Password Reset Security
+
+- Six-digit verification code.
+- 10-minute expiration time.
+- Verification codes stored in hashed form.
 
 ---
 
-## Administrator Account Setup
+## 👨‍💻 Administrator Account Setup
 
-For security reasons, public administrator registration is not enabled.
+For security reasons, public administrator registration is disabled.
 
 To create an administrator account:
 
 1. Register a normal customer account.
-2. Ask a trusted database administrator to update the account's `role` field to `admin` in MongoDB.
+2. Ask an authorized database administrator to update the account's `role` field to `admin` in MongoDB.
 3. Sign out of the application.
-4. Sign in again to access the administrator functionality.
+4. Sign in again to access administrator functionality.
 
 Never expose administrator registration or database credentials publicly.
 
 ---
 
-## Security Considerations
+## 🔒 Security Considerations
 
 - Keep all environment variables private.
-- Use a strong, randomly generated JWT secret.
+- Use a strong and unique JWT secret.
 - Never commit `.env` files to GitHub.
 - Use HTTPS in deployed environments.
-- Validate and verify PayHere payment notifications on the backend.
+- Verify PayHere payment notifications on the backend.
 - Protect administrator routes.
-- Use PayHere Sandbox for testing before enabling live payments.
+- Keep PayHere Sandbox enabled during testing.
 - Configure secure SMTP credentials.
 
 ---
 
-## Testing & Deployment
+## 🧪 Testing & Deployment
 
-This repository is a development starter project and is not yet production-certified.
+This repository is a development implementation and is not yet production-certified.
 
-Before production deployment:
+Before production deployment, perform end-to-end testing of:
 
-- Test customer registration and authentication.
-- Test product browsing and cart operations.
-- Test checkout and order creation.
-- Verify successful and failed PayHere Sandbox payments.
-- Test stock reservation and restoration.
-- Test password reset email delivery.
-- Validate administrator permissions.
-- Deploy the backend with a publicly accessible HTTPS URL.
-- Configure the frontend and backend production environment variables.
+- Customer registration and login.
+- Authentication and protected routes.
+- Product browsing and product details.
+- Cart and wishlist functionality.
+- Checkout and order creation.
+- Successful, failed, and cancelled PayHere Sandbox payments.
+- Payment notification verification.
+- Stock reservation and restoration.
+- Password reset email delivery.
+- Administrator permissions.
+- Product and order management.
+- Production frontend and backend configuration.
 
-Monitor payment notifications and order lifecycle events after deployment.
+The frontend is hosted on Netlify. Backend-dependent functionality requires a separately deployed backend, a reachable database, and correctly configured production environment variables.
 
 ---
 
-## Future Enhancements
+## 🔮 Future Enhancements
 
-Potential improvements include:
+Potential improvements for future development:
 
 - Product reviews and ratings.
-- Advanced product filtering and search.
+- Advanced product search and filtering.
 - Customer order tracking.
-- Online payment history.
-- Discount codes and promotional offers.
-- Enhanced admin analytics dashboard.
-- Product recommendations.
+- Payment history.
+- Discount codes and promotional campaigns.
+- Enhanced administrator analytics dashboard.
+- Personalized product recommendations.
 - Improved mobile shopping experience.
 
 ---
 
-## License
+## 🤝 Contributing
 
-This project is developed for educational and development purposes.
+Suggestions, bug reports, and contributions are welcome.
 
-A suitable open-source license can be added before public distribution.
+For major changes, please open an issue first to discuss what you would like to change.
 
 ---
 
-## Developer
+## 📄 License
 
-**Modern Living – Furniture E-Commerce Platform**
+This project is developed for educational and development purposes.
+
+No open-source license has currently been specified.
+
+---
+
+## 👩‍💻 Developer
+
+**Modern Living – Furniture & Home Décor E-Commerce Platform**
 
 Full-Stack Web Application Development
 
 **Technologies:** React.js | Node.js | Express.js | MongoDB | PayHere
 
-**Repository:** YOUR_GITHUB_REPOSITORY_URL
+**GitHub Repository:**
+
+https://github.com/upeka200163/Furniture
+
+**Live Website:**
+
+https://modernlivin.netlify.app/
+
+---
+
+<div align="center">
+
+### 🏡 MODERN LIVING
+
+**Transform Your Space. Elevate Your Lifestyle.**
+
+Thank you for visiting Modern Living!
+
+</div>
