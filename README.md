@@ -284,7 +284,10 @@ This project is developed for educational and development purposes. No open-sour
 
 <div align="center">
 
-**Transform Your Space. Elevate Your Lifestyle.**  
-*Thank you for visiting Modern Living!*
+### 🏡 MODERN LIVING
+
+**Transform Your Space. Elevate Your Lifestyle.**
+
+Thank you for visiting Modern Living!
 
 </div>
