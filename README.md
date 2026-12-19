@@ -276,10 +276,18 @@ This project is developed for educational and development purposes. No open-sour
 
 ## 👩‍💻 Developer
 
-**Upeka Mahanama** — *Modern Living (Furniture & Home Décor E-Commerce Platform)*
+**Modern Living – Furniture & Home Décor E-Commerce Platform**
 
-[![GitHub](https://img.shields.io/badge/GitHub-upeka200163-181717?style=flat-square&logo=github)](https://github.com/upeka200163)
+Full-Stack Web Application Development
+
+**Technologies:** React.js | Node.js | Express.js | MongoDB | PayHere
+
+**GitHub Repository:**
+
+https://github.com/upeka200163/Furniture
+
 [![Live Demo](https://img.shields.io/badge/Live-modernlivin.netlify.app-2F6F62?style=flat-square)](https://modernlivin.netlify.app/)
+
 [![API](https://img.shields.io/badge/API-furniture--sxhp.vercel.app-2563EB?style=flat-square)](https://furniture-sxhp.vercel.app/)
 
 <div align="center">
