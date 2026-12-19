@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 700">
+  <rect width="800" height="700" fill="#eeece6"/>
+  <g fill="none" stroke="#9a7651" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" opacity=".85">
+    <path d="M245 390h310v115H245z"/>
+    <path d="M275 390v-88c0-25 20-45 45-45h160c25 0 45 20 45 45v88"/>
+    <path d="M275 505l-18 70m286-70 18 70"/>
+    <path d="M220 390h-25m410 0h-25"/>
+  </g>
+  <text x="400" y="635" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" letter-spacing="6" fill="#827b70">MODERN LIVING</text>
+</svg>

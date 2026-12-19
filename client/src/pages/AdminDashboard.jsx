@@ -203,6 +203,10 @@ export default function AdminDashboard() {
               <select value={form.category} onChange={e => setForm({ ...form, category: e.target.value })}>
                 <option>Living</option>
                 <option>Seating</option>
+                <option>Tables</option>
+                <option>Bedroom</option>
+                <option>Storage</option>
+                <option>Lighting</option>
                 <option>Decor</option>
               </select>
             </label>

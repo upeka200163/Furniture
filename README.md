@@ -193,6 +193,28 @@ Open the frontend in your browser:
 
 ---
 
+## Populate the Product Catalogue
+
+The included catalogue contains **30 sample products** across seven categories:
+
+| Category | Products |
+|---|---:|
+| Living | 5 |
+| Seating | 5 |
+| Tables | 4 |
+| Bedroom | 4 |
+| Storage | 4 |
+| Lighting | 4 |
+| Decor | 4 |
+
+After configuring `server/.env` and starting MongoDB, run this command once from the project root:
+
+```bash
+npm run seed
+```
+
+The seed command adds missing sample products and updates matching products by name. It does not delete the rest of your product collection. Product images use local assets or image URLs; an image fallback is shown if an external image cannot load.
+
 ## PayHere Payment Gateway Configuration
 
 Modern Living supports online payments through the PayHere hosted checkout system.
@@ -336,5 +358,3 @@ Full-Stack Web Application Development
 **Technologies:** React.js | Node.js | Express.js | MongoDB | PayHere
 
 **Repository:** YOUR_GITHUB_REPOSITORY_URL
-
-

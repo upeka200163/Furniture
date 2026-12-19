@@ -4,6 +4,7 @@ import { Heart, Truck, Star } from 'lucide-react'
 import { useShop } from '../context/ShopContext'
 import { useToast } from '../context/ToastContext'
 import api from '../api/axios'
+import { resolveProductImage, handleProductImageError } from '../utils/productImage'
 
 const money = (n) => '$' + Number(n).toLocaleString('en-US')
 
@@ -14,10 +15,10 @@ export default function ProductDetails() {
   const p = products.find((x) => String(x._id) === id)
 
   // Gallery state
-  const mainImg = p ? (p.image?.startsWith('/') ? p.image : `/assets/${p.image}`) : ''
+  const mainImg = p ? resolveProductImage(p.image) : ''
   const galleryImages = p
     ? Array.isArray(p.images) && p.images.length
-      ? p.images.map((img) => (img.startsWith('/') ? img : `/assets/${img}`))
+      ? p.images.map((img) => resolveProductImage(img))
       : [mainImg, '/assets/about-img.png', '/assets/banner.png']
     : []
   const [activeImage, setActiveImage] = useState(mainImg)
@@ -78,7 +79,7 @@ export default function ProductDetails() {
         {/* Image Gallery with Hover Zoom */}
         <div className="detail-gallery">
           <div className="detail-image zoom-container">
-            <img src={activeImage || mainImg} alt={p.name} className="zoom-image" />
+            <img src={activeImage || mainImg} alt={p.name} className="zoom-image" onError={handleProductImageError} />
           </div>
           <div className="gallery-thumbs">
             {galleryImages.map((img, idx) => (
@@ -89,7 +90,7 @@ export default function ProductDetails() {
                 onClick={() => setActiveImage(img)}
                 aria-label={`View image ${idx + 1}`}
               >
-                <img src={img} alt={`${p.name} view ${idx + 1}`} />
+                <img src={img} alt={`${p.name} view ${idx + 1}`} onError={handleProductImageError} />
               </button>
             ))}
           </div>
