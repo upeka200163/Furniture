@@ -1,27 +1,63 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import { Search, SlidersHorizontal } from 'lucide-react'
 import ProductCard from '../components/ProductCard'
 import { useShop } from '../context/ShopContext'
 
+const SHOP_CATEGORIES = [
+  'All',
+  'Living',
+  'Seating',
+  'Tables',
+  'Bedroom',
+  'Storage',
+  'Lighting',
+  'Decor',
+]
+
 export default function Shop() {
   const { products, loadingProducts } = useShop()
+  const [searchParams, setSearchParams] = useSearchParams()
+
+  const urlCategory = searchParams.get('category') || 'All'
+  const urlSearch = searchParams.get('search') || ''
+
   const maxAvailable = useMemo(
     () => Math.max(500, ...products.map((p) => Number(p.price) || 0)),
     [products]
   )
 
-  const [category, setCategory] = useState('All')
-  const [query, setQuery] = useState('')
+  const [category, setCategory] = useState(urlCategory)
+  const [query, setQuery] = useState(urlSearch)
   const [sort, setSort] = useState('featured')
   const [maxPrice, setMaxPrice] = useState(10000)
   const [inStockOnly, setInStockOnly] = useState(false)
 
+  // Navbar Mega-Dropdown හෝ Live Search එකෙන් URL එක වෙනස් වුණාම Shop filters update කරන්න
+  useEffect(() => {
+    setCategory(urlCategory)
+    setQuery(urlSearch)
+  }, [urlCategory, urlSearch])
+
   const effectiveMax = maxPrice > maxAvailable ? maxAvailable : maxPrice
+
+  const handleCategoryChange = (c) => {
+    setCategory(c)
+    const next = new URLSearchParams(searchParams)
+    if (c === 'All') {
+      next.delete('category')
+    } else {
+      next.set('category', c)
+    }
+    setSearchParams(next)
+  }
 
   const shown = useMemo(() => {
     const q = query.trim().toLowerCase()
     const list = products.filter((p) => {
-      const matchCat = category === 'All' || p.category === category
+      const matchCat =
+        category === 'All' ||
+        (p.category || '').toLowerCase() === category.toLowerCase()
       const matchSearch =
         !q ||
         `${p.name} ${p.category} ${p.description || ''}`.toLowerCase().includes(q)
@@ -42,6 +78,7 @@ export default function Shop() {
     setSort('featured')
     setMaxPrice(maxAvailable)
     setInStockOnly(false)
+    setSearchParams({})
   }
 
   return (
@@ -56,11 +93,11 @@ export default function Shop() {
 
       <div className="shop-toolbar">
         <div className="filters">
-          {['All', 'Seating', 'Living', 'Decor'].map((c) => (
+          {SHOP_CATEGORIES.map((c) => (
             <button
               key={c}
-              className={category === c ? 'active' : ''}
-              onClick={() => setCategory(c)}
+              className={category.toLowerCase() === c.toLowerCase() ? 'active' : ''}
+              onClick={() => handleCategoryChange(c)}
             >
               {c === 'All' ? 'All pieces' : c}
             </button>
