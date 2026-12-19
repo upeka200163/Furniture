@@ -290,6 +290,8 @@ https://github.com/upeka200163/Furniture
 
 [![API](https://img.shields.io/badge/API-furniture--sxhp.vercel.app-2563EB?style=flat-square)](https://furniture-sxhp.vercel.app/)
 
+---
+
 <div align="center">
 
 ### 🏡 MODERN LIVING
