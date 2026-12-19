@@ -5,6 +5,7 @@ import Product from "./models/Product.js";
 dotenv.config();
 
 const products = [
+  // ===== Existing Products (12) — kept with your local /assets/ images =====
   {
     name: "Arc Lounge Chair",
     category: "Seating",
@@ -112,6 +113,158 @@ const products = [
     tag: "SPECIAL PRICE",
     stock: 5,
     description: "A standout piece designed to bring the room together."
+  },
+
+  // ===== Tables (4) =====
+  {
+    name: "Linden Oak Dining Table",
+    category: "Tables",
+    price: 4999,
+    image: "https://images.unsplash.com/photo-1617806118233-18e1de247200?auto=format&fit=crop&w=900&q=80",
+    tag: "BESTSELLER",
+    stock: 6,
+    description: "Seats six comfortably with a matte natural oil finish and solid oak legs."
+  },
+  {
+    name: "Pebble Coffee Table",
+    category: "Tables",
+    price: 1899,
+    image: "https://images.unsplash.com/photo-1533090481720-856c6e3c1fdc?auto=format&fit=crop&w=900&q=80",
+    tag: "",
+    stock: 11,
+    description: "Organic rounded travertine-look top with sturdy timber legs."
+  },
+  {
+    name: "Cove Round Side Table",
+    category: "Tables",
+    price: 1199,
+    image: "https://images.unsplash.com/photo-1499933374294-4584851497cc?auto=format&fit=crop&w=900&q=80",
+    tag: "NEW",
+    stock: 15,
+    description: "Compact sculptural side table ideal beside sofas or beds."
+  },
+  {
+    name: "Arden Console Table",
+    category: "Tables",
+    price: 2699,
+    image: "https://images.unsplash.com/photo-1532372320572-cda25653a26d?auto=format&fit=crop&w=900&q=80",
+    tag: "",
+    stock: 8,
+    description: "Slim entryway table showcasing clean architectural lines."
+  },
+
+  // ===== Bedroom (4) =====
+  {
+    name: "Sora Platform Bed",
+    category: "Bedroom",
+    price: 6499,
+    image: "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=900&q=80",
+    tag: "NEW",
+    stock: 6,
+    description: "Minimalist solid walnut bed frame with a soft padded headboard."
+  },
+  {
+    name: "Lulu Oak Nightstand",
+    category: "Bedroom",
+    price: 1499,
+    image: "https://images.unsplash.com/photo-1532372576444-dda954194ad0?auto=format&fit=crop&w=900&q=80",
+    tag: "",
+    stock: 14,
+    description: "Two-drawer bedside table with smooth soft-close wooden rails."
+  },
+  {
+    name: "Breeze Linen Bedside Bench",
+    category: "Bedroom",
+    price: 1999,
+    image: "https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&w=900&q=80",
+    tag: "",
+    stock: 9,
+    description: "Upholstered bench designed to sit gracefully at the foot of your bed."
+  },
+  {
+    name: "Ema Six-Drawer Dresser",
+    category: "Bedroom",
+    price: 4599,
+    image: "https://images.unsplash.com/photo-1558997519-83ea9252edf8?auto=format&fit=crop&w=900&q=80",
+    tag: "SIGNATURE",
+    stock: 5,
+    description: "Spacious bedroom dresser featuring recessed brass pulls."
+  },
+
+  // ===== Storage (4) =====
+  {
+    name: "Oslo Fluted Sideboard",
+    category: "Storage",
+    price: 4299,
+    image: "https://images.unsplash.com/photo-1595428774223-ef52624120d2?auto=format&fit=crop&w=900&q=80",
+    tag: "POPULAR",
+    stock: 7,
+    description: "Sliding fluted doors concealing generous adjustable shelving."
+  },
+  {
+    name: "Asta Tall Bookshelf",
+    category: "Storage",
+    price: 2899,
+    image: "https://images.unsplash.com/photo-1594620302200-9a762244a156?auto=format&fit=crop&w=900&q=80",
+    tag: "",
+    stock: 10,
+    description: "Open timber and matte steel shelving for books and curated objects."
+  },
+  {
+    name: "Rina Entryway Cabinet",
+    category: "Storage",
+    price: 2499,
+    image: "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=900&q=80",
+    tag: "",
+    stock: 8,
+    description: "Compact vertical storage cabinet for calm, clutter-free hallways."
+  },
+  {
+    name: "Nero Rattan Credenza",
+    category: "Storage",
+    price: 3699,
+    image: "https://images.unsplash.com/photo-1556228453-efd6c1ff04f6?auto=format&fit=crop&w=900&q=80",
+    tag: "SPECIAL PRICE",
+    stock: 6,
+    description: "Natural woven cane fronts paired with a sturdy solid oak frame."
+  },
+
+  // ===== Lighting (4) =====
+  {
+    name: "Halo Paper Pendant",
+    category: "Lighting",
+    price: 899,
+    image: "https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?auto=format&fit=crop&w=900&q=80",
+    tag: "NEW",
+    stock: 22,
+    description: "Warm diffused rice-paper pendant light for dining or bedrooms."
+  },
+  {
+    name: "Arc Brass Floor Lamp",
+    category: "Lighting",
+    price: 1599,
+    image: "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=900&q=80",
+    tag: "",
+    stock: 13,
+    description: "Slender brushed brass stem casting a gentle reading glow."
+  },
+  {
+    name: "Dune Ceramic Table Lamp",
+    category: "Lighting",
+    price: 799,
+    image: "https://images.unsplash.com/photo-1543198126-a8ad8e47fb22?auto=format&fit=crop&w=900&q=80",
+    tag: "",
+    stock: 19,
+    description: "Textured stoneware base topped with a natural linen shade."
+  },
+  {
+    name: "Orbit Opal Sconce",
+    category: "Lighting",
+    price: 699,
+    image: "https://images.unsplash.com/photo-1524484485831-a92ffc0de03f?auto=format&fit=crop&w=900&q=80",
+    tag: "",
+    stock: 25,
+    description: "Minimal frosted glass wall light suited for hallways and bedsides."
   }
 ];
 

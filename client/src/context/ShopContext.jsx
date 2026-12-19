@@ -23,11 +23,14 @@ export function ShopProvider({ children }) {
     setLoadingProducts(true)
     api.get('/products')
       .then(({ data }) => {
+        console.log('Loaded products from API:', data.products?.length)
         if (active && Array.isArray(data.products) && data.products.length) {
           setProducts(data.products)
         }
       })
-      .catch(() => {})
+      .catch((err) => {
+        console.error('Products API error:', err)
+      })
       .finally(() => { if (active) setLoadingProducts(false) })
     return () => { active = false }
   }, [])
