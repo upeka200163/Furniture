@@ -1,35 +1,43 @@
-
-<div align="center">
-
 # MODERN LIVING
 ### Furniture & Home Décor E-Commerce Platform
 
+<div align="center">
+
 **Transform Your Space. Elevate Your Lifestyle.**
 
-A modern full-stack furniture e-commerce platform designed to deliver a seamless online shopping experience.
+A modern full-stack furniture e-commerce platform designed to deliver a seamless, secure, and user-friendly online shopping experience.
 
-[![Live Website](https://img.shields.io/badge/Live%20Website-Visit%20Now-2F6F62?style=for-the-badge)](https://modernlivin.netlify.app/)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Visit%20Website-2F6F62?style=for-the-badge)](https://modernlivin.netlify.app/)
+[![Backend API](https://img.shields.io/badge/Backend%20API-Visit%20API-2563EB?style=for-the-badge)](https://furniture-sxhp.vercel.app/)
 [![GitHub Repository](https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge&logo=github)](https://github.com/upeka200163/Furniture)
+
 [![React](https://img.shields.io/badge/Frontend-React-61DAFB?style=for-the-badge&logo=react)](https://react.dev/)
 [![Node.js](https://img.shields.io/badge/Backend-Node.js-339933?style=for-the-badge&logo=nodedotjs)](https://nodejs.org/)
 [![MongoDB](https://img.shields.io/badge/Database-MongoDB-47A248?style=for-the-badge&logo=mongodb)](https://www.mongodb.com/)
-
-### 🌐 Live Website
-https://modernlivin.netlify.app/
 
 </div>
 
 ---
 
+## 🌐 Project Links
+
+| Resource | Link |
+|---|---|
+| **Live Website** | https://modernlivin.netlify.app/ |
+| **Backend API** | https://furniture-sxhp.vercel.app/ |
+| **GitHub Repository** | https://github.com/upeka200163/Furniture |
+
+---
+
 ## 📌 About the Project
 
-**Modern Living** is a modern full-stack furniture e-commerce web application developed to provide customers with a convenient and user-friendly online shopping experience.
+**Modern Living** is a full-stack furniture and home décor e-commerce web application developed to provide customers with a convenient and seamless online shopping experience.
 
-The platform allows customers to explore furniture collections, browse product categories, view detailed product information, manage shopping carts and wishlists, and place orders through convenient payment options.
+The platform enables customers to explore furniture collections, browse product categories, view detailed product information, manage shopping carts and wishlists, and place orders using convenient payment options.
 
-Built using React.js, Node.js, Express.js, and MongoDB, the application combines a responsive frontend with backend functionality, authentication, order management, and online payment integration.
+Built using **React.js, Node.js, Express.js, and MongoDB**, the application combines a responsive frontend with backend services, secure authentication, order processing, and online payment integration.
 
-The system also provides an administrative dashboard for managing products, customer orders, and inventory.
+It also includes administrative functionality for managing products, customer orders, and inventory.
 
 ## ✨ Key Features
 
@@ -38,8 +46,7 @@ The system also provides an administrative dashboard for managing products, cust
 - Customer registration and secure login.
 - Protected customer accounts.
 - Browse furniture collections and categories.
-- View detailed product information.
-- Product images and descriptions.
+- View detailed product information and images.
 - Add products to the shopping cart.
 - Manage wishlist items.
 - Secure checkout process.
@@ -51,9 +58,9 @@ The system also provides an administrative dashboard for managing products, cust
 ### ⚙️ Admin Features
 
 - Protected administrator access.
-- Product management.
 - Add and manage furniture products.
-- Order management.
+- Product and category management.
+- Customer order management.
 - Monitor customer orders.
 - Inventory and stock management.
 
@@ -84,6 +91,8 @@ The system also provides an administrative dashboard for managing products, cust
 | Package Manager | npm |
 | Version Control | Git, GitHub |
 | Development Environment | Visual Studio Code |
+| Frontend Hosting | Netlify |
+| Backend Hosting | Vercel |
 
 ---
 
@@ -162,7 +171,7 @@ cd ../client
 npm install
 ```
 
-Return to the root directory:
+Return to the project root directory:
 
 ```bash
 cd ..
@@ -174,7 +183,7 @@ Navigate to the `server` folder.
 
 Copy the `.env.example` file and create a new file named `.env`.
 
-Configure the environment variables:
+Configure the required environment variables:
 
 ```env
 PORT=5000
@@ -226,10 +235,33 @@ npm run dev
 
 Open the application in your browser:
 
-| Service | URL |
+| Service | Local URL |
 |---|---|
 | Frontend | http://localhost:5173 |
 | Backend | http://localhost:5000 |
+
+---
+
+## 🌍 Deployment
+
+Modern Living is deployed using separate frontend and backend hosting services.
+
+| Component | Platform | URL |
+|---|---|---|
+| Frontend | Netlify | https://modernlivin.netlify.app/ |
+| Backend API | Vercel | https://furniture-sxhp.vercel.app/ |
+| Source Code | GitHub | https://github.com/upeka200163/Furniture |
+
+**Deployment Configuration:**
+
+- Configure the frontend to communicate with the deployed backend API.
+- Set the correct production API URL in the frontend environment configuration.
+- Configure MongoDB Atlas or another reachable MongoDB database for the deployed backend.
+- Set the required production environment variables in the hosting platforms.
+- Configure CORS to allow the deployed frontend domain.
+- Use HTTPS for deployed services.
+
+Backend-dependent functionality requires a reachable backend, a properly configured database, and valid production environment variables.
 
 ---
 
@@ -324,7 +356,7 @@ Never expose administrator registration or database credentials publicly.
 
 ---
 
-## 🧪 Testing & Deployment
+## 🧪 Testing & Deployment Readiness
 
 This repository is a development implementation and is not yet production-certified.
 
@@ -342,8 +374,6 @@ Before production deployment, perform end-to-end testing of:
 - Administrator permissions.
 - Product and order management.
 - Production frontend and backend configuration.
-
-The frontend is hosted on Netlify. Backend-dependent functionality requires a separately deployed backend, a reachable database, and correctly configured production environment variables.
 
 ---
 
@@ -386,13 +416,14 @@ Full-Stack Web Application Development
 
 **Technologies:** React.js | Node.js | Express.js | MongoDB | PayHere
 
-**GitHub Repository:**
-
+**GitHub Repository:**  
 https://github.com/upeka200163/Furniture
 
-**Live Website:**
-
+**Live Website:**  
 https://modernlivin.netlify.app/
+
+**Backend API:**  
+https://furniture-sxhp.vercel.app/
 
 ---
 
