@@ -282,9 +282,7 @@ Full-Stack Web Application Development
 
 **Technologies:** React.js | Node.js | Express.js | MongoDB | PayHere
 
-**GitHub Repository:**
-
-https://github.com/upeka200163/Furniture
+[![GitHub](https://img.shields.io/badge/GitHub-upeka200163-181717?style=flat-square&logo=github)](https://github.com/upeka200163)
 
 [![Live Demo](https://img.shields.io/badge/Live-modernlivin.netlify.app-2F6F62?style=flat-square)](https://modernlivin.netlify.app/)
 
