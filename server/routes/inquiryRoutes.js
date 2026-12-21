@@ -7,8 +7,17 @@ const router = Router();
 // Public: POST /api/inquiries (from Home page ContactForm)
 router.post("/", async (req, res) => {
   try {
-    const { name, email, topic, message } = req.body;
-    if (!name?.trim() || !email?.trim() || !topic?.trim() || !message?.trim()) {
+    const { name, email, topic, message } = req.body || {};
+    if (
+      typeof name !== "string" ||
+      typeof email !== "string" ||
+      typeof topic !== "string" ||
+      typeof message !== "string" ||
+      !name.trim() ||
+      !/^\S+@\S+\.\S+$/.test(email.trim()) ||
+      !topic.trim() ||
+      !message.trim()
+    ) {
       return res.status(400).json({ message: "Please fill in all fields." });
     }
     const inquiry = await Inquiry.create({
