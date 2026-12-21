@@ -13,7 +13,8 @@ export function ShopProvider({ children }) {
   const [products, setProducts] = useState(fallbackProducts)
   const [cart, setCart] = useState(() => read('ml-cart', []))
   const [wishlist, setWishlist] = useState(() => read('ml-wishlist', []))
-  const [loadingProducts, setLoadingProducts] = useState(false)
+  const [loadingProducts, setLoadingProducts] = useState(true)
+  const [catalogReady, setCatalogReady] = useState(false)
 
   useEffect(() => { localStorage.setItem('ml-cart', JSON.stringify(cart)) }, [cart])
   useEffect(() => { localStorage.setItem('ml-wishlist', JSON.stringify(wishlist)) }, [wishlist])
@@ -24,8 +25,9 @@ export function ShopProvider({ children }) {
     api.get('/products')
       .then(({ data }) => {
         console.log('Loaded products from API:', data.products?.length)
-        if (active && Array.isArray(data.products) && data.products.length) {
+        if (active && Array.isArray(data.products)) {
           setProducts(data.products)
+          setCatalogReady(true)
         }
       })
       .catch((err) => {
@@ -37,6 +39,17 @@ export function ShopProvider({ children }) {
 
   const addToCart = (id) => {
     const product = products.find((p) => String(p._id) === String(id))
+    if (!product) return
+    if (!catalogReady) {
+      showToast('Shopping is unavailable until the live catalogue reconnects.', 'error')
+      return
+    }
+    const stock = Math.max(0, Number(product.stock) || 0)
+    const currentQuantity = cart.find((item) => String(item.id) === String(id))?.qty || 0
+    if (stock === 0 || currentQuantity >= stock) {
+      showToast(stock === 0 ? `${product.name} is out of stock` : `Only ${stock} available`, 'error')
+      return
+    }
     setCart((old) =>
       old.some((x) => x.id === id)
         ? old.map((x) => (x.id === id ? { ...x, qty: x.qty + 1 } : x))
@@ -45,10 +58,20 @@ export function ShopProvider({ children }) {
     showToast(`${product ? product.name : 'Item'} added to bag`)
   }
 
-  const changeQty = (id, qty) =>
+  const changeQty = (id, qty) => {
+    const product = products.find((p) => String(p._id) === String(id))
+    const requestedQuantity = Math.floor(Number(qty) || 0)
+    const stock = Math.max(0, Number(product?.stock) || 0)
+    const nextQuantity = Math.min(requestedQuantity, stock)
+    if (requestedQuantity > stock && product) {
+      showToast(`Only ${stock} available`, 'error')
+    }
     setCart((old) =>
-      qty <= 0 ? old.filter((x) => x.id !== id) : old.map((x) => (x.id === id ? { ...x, qty } : x))
+      nextQuantity <= 0
+        ? old.filter((x) => String(x.id) !== String(id))
+        : old.map((x) => (String(x.id) === String(id) ? { ...x, qty: nextQuantity } : x))
     )
+  }
 
   const removeFromCart = (id) => {
     setCart((old) => old.filter((x) => x.id !== id))
@@ -80,19 +103,21 @@ export function ShopProvider({ children }) {
 
   // Clean up stale/deleted product IDs from localStorage once API products load
   useEffect(() => {
-    if (loadingProducts || !products.length) return
+    if (loadingProducts || !catalogReady) return
     const validIds = new Set(products.map((p) => String(p._id)))
     setCart((old) => {
       const cleaned = old.filter((x) => validIds.has(String(x.id)))
       return cleaned.length === old.length ? old : cleaned
     })
-  }, [products, loadingProducts])
+    setWishlist((old) => old.filter((id) => validIds.has(String(id))))
+  }, [products, loadingProducts, catalogReady])
 
   return (
     <ShopContext.Provider
       value={{
         products,
         loadingProducts,
+        catalogReady,
         cart,
         cartItems,
         cartCount,

@@ -3,10 +3,10 @@ import { Link } from 'react-router-dom'
 import { useShop } from '../context/ShopContext'
 import { resolveProductImage, handleProductImageError } from '../utils/productImage'
 
-const money = n => '$' + Number(n).toLocaleString('en-US')
+const money = n => 'LKR ' + Number(n).toLocaleString('en-LK', { minimumFractionDigits: 2 })
 
 export default function ProductCard({ product }) {
-  const { addToCart, wishlist, toggleWishlist } = useShop()
+  const { addToCart, wishlist, toggleWishlist, catalogReady, loadingProducts } = useShop()
   const id = String(product._id)
   const saved = wishlist.includes(id)
   const remoteImage = (product.image || '').startsWith('http://') || (product.image || '').startsWith('https://')
@@ -40,7 +40,14 @@ export default function ProductCard({ product }) {
       <p className="product-category">{product.category} · Modern Living collection</p>
       <div className="product-actions">
         <Link to={`/product/${id}`}>View details <ArrowUpRight size={14} /></Link>
-        <button type="button" onClick={() => addToCart(id)}>Add to bag +</button>
+        <button
+          type="button"
+          onClick={() => addToCart(id)}
+          disabled={!catalogReady}
+          title={!catalogReady ? 'Live inventory is unavailable' : undefined}
+        >
+          {catalogReady ? 'Add to bag +' : loadingProducts ? 'Loading…' : 'Unavailable'}
+        </button>
       </div>
     </article>
   )

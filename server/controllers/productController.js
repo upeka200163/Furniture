@@ -2,7 +2,11 @@ import Product from '../models/Product.js'
 export async function listProducts(req,res){
  const filter={isActive:true}
  if(req.query.category)filter.category=req.query.category
- if(req.query.search)filter.name={$regex:String(req.query.search),$options:'i'}
+ if(req.query.search){
+  const search=String(req.query.search).trim().slice(0,100)
+  const escaped=search.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')
+  if(escaped)filter.name={$regex:escaped,$options:'i'}
+ }
  const products=await Product.find(filter).sort({createdAt:-1})
  res.json({products})
 }

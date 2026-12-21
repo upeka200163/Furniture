@@ -7,7 +7,7 @@ import { useToast } from '../context/ToastContext'
 const money = (n) => 'LKR ' + Number(n).toLocaleString('en-LK', { minimumFractionDigits: 2 })
 
 export default function Checkout() {
-  const { cartItems, total, setCart } = useShop()
+  const { cartItems, total, setCart, catalogReady, loadingProducts } = useShop()
   const { showToast } = useToast()
   const nav = useNavigate()
 
@@ -23,8 +23,10 @@ export default function Checkout() {
 
   const change = (e) => setForm({ ...form, [e.target.name]: e.target.value })
 
-  const discountAmount = appliedCoupon ? (total * appliedCoupon.discountPercent) / 100 : 0
-  const finalTotal = Math.max(0, total - discountAmount)
+  const discountAmount = appliedCoupon
+    ? Math.round((total * appliedCoupon.discountPercent / 100 + Number.EPSILON) * 100) / 100
+    : 0
+  const finalTotal = Math.max(0, Math.round((total - discountAmount + Number.EPSILON) * 100) / 100)
 
   async function applyCoupon() {
     if (!couponInput.trim()) return
@@ -54,7 +56,6 @@ export default function Checkout() {
       }
       if (method === 'PayHere') {
         const { data } = await api.post('/orders/checkout/payhere', payload)
-        setCart([])
         const formEl = document.createElement('form')
         formEl.method = 'POST'
         formEl.action = data.paymentUrl
@@ -83,6 +84,17 @@ export default function Checkout() {
     return (
       <main className="section empty-state">
         Your bag is empty. <Link to="/shop">Explore products</Link>
+      </main>
+    )
+  }
+
+  if (!catalogReady) {
+    return (
+      <main className="section empty-state">
+        {loadingProducts
+          ? 'Confirming live inventory…'
+          : 'Checkout is temporarily unavailable because the live catalogue cannot be reached.'}
+        <Link to="/shop">Return to the collection</Link>
       </main>
     )
   }
@@ -134,7 +146,10 @@ export default function Checkout() {
               type="text"
               placeholder="Promo code (e.g. WELCOME10)"
               value={couponInput}
-              onChange={(e) => setCouponInput(e.target.value)}
+              onChange={(e) => {
+                setCouponInput(e.target.value)
+                setAppliedCoupon(null)
+              }}
               style={{ flex: 1, padding: '10px', border: '1px solid #d5d0c6', background: '#fbfaf7', fontSize: '11px' }}
             />
             <button type="button" className="btn outline" style={{ padding: '10px 14px' }} onClick={applyCoupon} disabled={couponBusy}>
