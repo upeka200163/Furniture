@@ -29,7 +29,7 @@ export default function ProductDetails() {
   const galleryImages = p
     ? Array.isArray(p.images) && p.images.length
       ? p.images.map((img) => resolveProductImage(img))
-      : [mainImg, '/assets/about-img.png', '/assets/banner.png']
+      : [mainImg]
     : []
   const [activeImage, setActiveImage] = useState(mainImg)
 
@@ -43,6 +43,7 @@ export default function ProductDetails() {
 
   // Reviews state
   const [reviews, setReviews] = useState([])
+  const [reviewsError, setReviewsError] = useState('')
   const [rating, setRating] = useState(5)
   const [name, setName] = useState('')
   const [comment, setComment] = useState('')
@@ -63,12 +64,18 @@ export default function ProductDetails() {
 
   useEffect(() => {
     if (!id) return
+    let active = true
+    setReviews([])
+    setReviewsError('')
     api
       .get(`/reviews/${id}`)
       .then(({ data }) => {
-        if (Array.isArray(data.reviews)) setReviews(data.reviews)
+        if (active && Array.isArray(data.reviews)) setReviews(data.reviews)
       })
-      .catch(() => {})
+      .catch(() => {
+        if (active) setReviewsError('Reviews could not be loaded. Please try again later.')
+      })
+    return () => { active = false }
   }, [id])
 
   const relatedProducts = useMemo(() => {
@@ -163,7 +170,7 @@ export default function ProductDetails() {
               onError={handleProductImageError}
             />
           </div>
-          <div className="gallery-thumbs">
+          {galleryImages.length > 1 && <div className="gallery-thumbs">
             {galleryImages.map((img, idx) => (
               <button
                 key={idx}
@@ -175,7 +182,7 @@ export default function ProductDetails() {
                 <img src={img} alt={`${p.name} view ${idx + 1}`} onError={handleProductImageError} />
               </button>
             ))}
-          </div>
+          </div>}
         </div>
 
         {/* Product Info */}
@@ -336,7 +343,9 @@ export default function ProductDetails() {
               </div>
             </div>
 
-            {reviews.length === 0 ? (
+            {reviewsError ? (
+              <p className="error-message" role="status">{reviewsError}</p>
+            ) : reviews.length === 0 ? (
               <div className="reviews-empty-card">
                 <p>No reviews yet. Be the first to share your thoughts on <strong>{p.name}</strong>.</p>
               </div>

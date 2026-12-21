@@ -13,6 +13,29 @@ import api from '../api/axios'
 import { useToast } from '../context/ToastContext'
 
 const empty = { name: '', category: 'Living', price: '', description: '', image: '/assets/p1.png', stock: '1' }
+const nextOrderStatuses = {
+  Pending: ['Processing', 'Cancelled'],
+  Processing: ['Shipped', 'Cancelled'],
+  Shipped: ['Delivered'],
+  Delivered: [],
+  Cancelled: [],
+}
+
+function availableOrderStatuses(order) {
+  return [
+    order.status,
+    ...(nextOrderStatuses[order.status] || []).filter((status) => {
+      if (status === 'Processing' && order.paymentMethod === 'PayHere') {
+        return order.paymentStatus === 'Paid'
+      }
+      if (status === 'Cancelled') {
+        return order.paymentStatus !== 'Paid' &&
+          (order.paymentMethod !== 'PayHere' || order.paymentStatus === 'Failed')
+      }
+      return true
+    }),
+  ]
+}
 
 export default function AdminDashboard() {
   const { showToast } = useToast()
@@ -28,13 +51,14 @@ export default function AdminDashboard() {
       const [p, o, s, i] = await Promise.all([
         api.get('/products'),
         api.get('/orders'),
-        api.get('/newsletter').catch(() => ({ data: { subscribers: [] } })),
-        api.get('/inquiries').catch(() => ({ data: { inquiries: [] } })),
+        api.get('/newsletter'),
+        api.get('/inquiries'),
       ])
       setProducts(p.data.products || [])
       setOrders(o.data.orders || [])
       setSubscribers(s.data.subscribers || [])
       setInquiries(i.data.inquiries || [])
+      setMessage('')
     } catch (e) {
       setMessage(e.response?.data?.message || 'Admin data could not be loaded.')
     }
@@ -234,13 +258,9 @@ export default function AdminDashboard() {
         <h2>Customer orders ({orders.length})</h2>
         {orders.map(o => (
           <div className="admin-row" key={o._id}>
-            <span>#{o._id.slice(-7).toUpperCase()} · {o.user?.name || 'Customer'} · LKR {Number(o.totalPrice).toLocaleString('en-LK', { minimumFractionDigits: 2 })}</span>
+            <span>#{o._id.slice(-7).toUpperCase()} · {o.user?.name || 'Customer'} · LKR {Number(o.totalPrice).toLocaleString('en-LK', { minimumFractionDigits: 2 })} · {o.paymentMethod} / {o.paymentStatus}</span>
             <select value={o.status} onChange={e => updateStatus(o._id, e.target.value)}>
-              <option>Pending</option>
-              <option>Processing</option>
-              <option>Shipped</option>
-              <option>Delivered</option>
-              <option>Cancelled</option>
+              {availableOrderStatuses(o).map(status => <option key={status}>{status}</option>)}
             </select>
           </div>
         ))}

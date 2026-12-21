@@ -2,6 +2,7 @@ import crypto from 'node:crypto'
 import Order from '../models/Order.js'
 import Product from '../models/Product.js'
 import { calculateDiscount, findCoupon } from '../utils/coupons.js'
+import { getOrderStatusTransition } from '../utils/orderStatus.js'
 
 const money = n => Number(n).toFixed(2)
 const md5 = s => crypto.createHash('md5').update(String(s)).digest('hex').toUpperCase()
@@ -111,16 +112,27 @@ export async function payhereNotify(req,res) {
     const order=await Order.findById(order_id)
     if (!order) return res.status(404).send('Order not found')
     if (order.paymentStatus!=='Pending') return res.status(200).send('Already processed')
+    if (order.paymentMethod!=='PayHere') return res.status(400).send('Order does not use PayHere')
     if (payhere_currency!=='LKR' || Number(payhere_amount).toFixed(2)!==Number(order.totalPrice).toFixed(2))
       return res.status(400).send('Payment amount mismatch')
     if (String(status_code)==='2') {
-      order.paymentStatus='Paid'; order.paymentId=String(b.payment_id||''); order.status='Processing'
+      const updated=await Order.findOneAndUpdate(
+        {_id:order._id,paymentStatus:'Pending',status:'Pending'},
+        {$set:{paymentStatus:'Paid',paymentId:String(b.payment_id||''),status:'Processing'}},
+        {new:true}
+      )
+      if (!updated) return res.status(200).send('Already processed')
     } else if (['-1','-2','-3'].includes(String(status_code))) {
-      order.paymentStatus='Failed'
-      // Restore stock only once for failed/cancelled payment.
-      for (const item of order.items) await Product.updateOne({_id:item.product},{$inc:{stock:item.quantity}})
+      const updated=await Order.findOneAndUpdate(
+        {_id:order._id,paymentStatus:'Pending',status:'Pending'},
+        {$set:{paymentStatus:'Failed'}},
+        {new:true}
+      )
+      if (!updated) return res.status(200).send('Already processed')
+      for (const item of updated.items) await Product.updateOne({_id:item.product},{$inc:{stock:item.quantity}})
+    } else {
+      return res.status(200).send('OK')
     }
-    await order.save()
     res.status(200).send('OK')
   } catch(e) {
     console.error('PayHere notification error:',e)
@@ -137,9 +149,19 @@ export async function getOrderPaymentStatus(req,res) {
 export async function myOrders(req,res){const orders=await Order.find({user:req.user._id}).sort({createdAt:-1});res.json({orders})}
 export async function allOrders(req,res){const orders=await Order.find().populate('user','name email').sort({createdAt:-1});res.json({orders})}
 export async function updateOrderStatus(req,res){
- const allowed=['Pending','Processing','Shipped','Delivered','Cancelled']
- if(!allowed.includes(req.body.status))return res.status(400).json({message:'Invalid order status.'})
- const order=await Order.findByIdAndUpdate(req.params.id,{status:req.body.status},{new:true})
- if(!order)return res.status(404).json({message:'Order not found.'})
+ const current=await Order.findById(req.params.id)
+ if(!current)return res.status(404).json({message:'Order not found.'})
+ const transition=getOrderStatusTransition(current,req.body?.status)
+ if(transition.error)return res.status(transition.status).json({message:transition.error})
+ if(current.status===transition.status)return res.json({order:current})
+ const order=await Order.findOneAndUpdate(
+  {_id:current._id,status:current.status,paymentStatus:current.paymentStatus},
+  {$set:{status:transition.status}},
+  {new:true}
+ )
+ if(!order)return res.status(409).json({message:'The order changed while you were updating it. Refresh and try again.'})
+ if(transition.restock){
+  for(const item of order.items)await Product.updateOne({_id:item.product},{$inc:{stock:item.quantity}})
+ }
  res.json({order})
 }
