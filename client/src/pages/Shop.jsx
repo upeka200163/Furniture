@@ -16,7 +16,7 @@ const SHOP_CATEGORIES = [
 ]
 
 export default function Shop() {
-  const { products, loadingProducts } = useShop()
+  const { products, loadingProducts, catalogReady } = useShop()
   const [searchParams, setSearchParams] = useSearchParams()
 
   const urlCategory = searchParams.get('category') || 'All'
@@ -89,6 +89,11 @@ export default function Shop() {
           Find your <em>kind of comfort.</em>
         </h1>
         <p>Considered furniture for the spaces you call home.</p>
+          {!loadingProducts && !catalogReady && (
+            <p className="error-message" role="status">
+              The live catalogue is unavailable. You can browse sample products, but shopping is temporarily disabled.
+            </p>
+          )}
       </div>
 
       <div className="shop-toolbar">
@@ -129,7 +134,7 @@ export default function Shop() {
         </div>
 
         <label className="price-filter">
-          <span>Max price: <strong>${effectiveMax.toLocaleString('en-US')}</strong></span>
+          <span>Max price: <strong>LKR {effectiveMax.toLocaleString('en-LK')}</strong></span>
           <input
             type="range"
             min={50}

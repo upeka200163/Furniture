@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import api from "../api/axios";
 import {
   Instagram,
   Facebook,
@@ -10,8 +11,6 @@ import {
   MapPin,
   Clock,
 } from "lucide-react";
-
-const API_BASE = import.meta.env.VITE_API_URL || "http://localhost:5000";
 
 export default function Footer() {
   const [email, setEmail] = useState("");
@@ -26,30 +25,16 @@ export default function Footer() {
     setStatus({ type: "", message: "" });
 
     try {
-      const res = await fetch(`${API_BASE}/api/newsletter`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email: email.trim() }),
+      const { data } = await api.post("/newsletter", { email: email.trim() });
+      setStatus({
+        type: "success",
+        message: data.message || "Thank you for subscribing!",
       });
-
-      const data = await res.json();
-
-      if (!res.ok) {
-        setStatus({
-          type: "error",
-          message: data.message || "Could not subscribe. Please try again.",
-        });
-      } else {
-        setStatus({
-          type: "success",
-          message: data.message || "Thank you for subscribing!",
-        });
-        setEmail("");
-      }
-    } catch {
+      setEmail("");
+    } catch (error) {
       setStatus({
         type: "error",
-        message: "Server unreachable. Please try again later.",
+        message: error.response?.data?.message || "Server unreachable. Please try again later.",
       });
     } finally {
       setLoading(false);
@@ -141,10 +126,10 @@ export default function Footer() {
           {/* Column 3: Contact */}
           <div className="ml-footer-col">
             <h4>Contact</h4>
-            <a href="mailto:hello@modernliving.example" className="ml-contact-item">
+            <Link to="/#contact-form" className="ml-contact-item">
               <Mail size={14} />
-              <span>hello@modernliving.example</span>
-            </a>
+              <span>Send us an enquiry</span>
+            </Link>
             <span className="ml-contact-item">
               <MapPin size={14} />
               <span>Colombo, Sri Lanka</span>

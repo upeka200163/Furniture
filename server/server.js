@@ -29,7 +29,15 @@ app.use('/api/coupons',couponRoutes)
 app.use('/api/inquiries',inquiryRoutes)
 
 app.get('/api/health',(req,res)=>res.json({status:'ok',service:'Modern Living API'}))
-app.use((err,req,res,next)=>{console.error(err);res.status(err.status||500).json({message:process.env.NODE_ENV==='production'?'Server error.':err.message||'Server error.'})})
+app.use((err,req,res,next)=>{
+ if(res.headersSent)return next(err)
+ console.error(err)
+ const status=err.status||(
+  err.name==='ValidationError'||err.name==='CastError'?400:
+  err.code===11000?409:500
+ )
+ res.status(status).json({message:status>=500&&process.env.NODE_ENV==='production'?'Server error.':err.message||'Server error.'})
+})
 
 const port=process.env.PORT||5000
 if(process.env.NODE_ENV!=='test')connectDB().then(()=>app.listen(port,()=>console.log(`API running at http://localhost:${port}`))).catch(err=>{console.error(err);process.exit(1)})

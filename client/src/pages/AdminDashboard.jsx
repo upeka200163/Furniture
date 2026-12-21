@@ -44,13 +44,17 @@ export default function AdminDashboard() {
 
   // Analytics calculations
   const analytics = useMemo(() => {
-    const totalRevenue = orders.reduce((sum, o) => sum + Number(o.totalPrice || 0), 0)
+    const sales = orders.filter((o) =>
+      o.status !== 'Cancelled' &&
+      (o.paymentStatus === 'Paid' || (o.paymentMethod === 'Cash on delivery' && o.status === 'Delivered'))
+    )
+    const totalRevenue = sales.reduce((sum, o) => sum + Number(o.totalPrice || 0), 0)
     const lowStock = products.filter(p => Number(p.stock ?? 5) <= 2)
     const unreadInquiries = inquiries.filter(i => !i.isRead).length
 
     // Group revenue by date for chart
     const byDate = {}
-    orders.forEach(o => {
+    sales.forEach(o => {
       const day = new Date(o.createdAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })
       byDate[day] = (byDate[day] || 0) + Number(o.totalPrice || 0)
     })
@@ -219,7 +223,7 @@ export default function AdminDashboard() {
           {products.map(p => (
             <div className="admin-row" key={p._id}>
               <span>{p.name}</span>
-              <b>LKR {Number(p.price).toLocaleString()}</b>
+              <b>LKR {Number(p.price).toLocaleString('en-LK', { minimumFractionDigits: 2 })}</b>
             </div>
           ))}
         </section>
@@ -230,7 +234,7 @@ export default function AdminDashboard() {
         <h2>Customer orders ({orders.length})</h2>
         {orders.map(o => (
           <div className="admin-row" key={o._id}>
-            <span>#{o._id.slice(-7).toUpperCase()} · {o.user?.name || 'Customer'} · LKR {Number(o.totalPrice).toLocaleString()}</span>
+            <span>#{o._id.slice(-7).toUpperCase()} · {o.user?.name || 'Customer'} · LKR {Number(o.totalPrice).toLocaleString('en-LK', { minimumFractionDigits: 2 })}</span>
             <select value={o.status} onChange={e => updateStatus(o._id, e.target.value)}>
               <option>Pending</option>
               <option>Processing</option>

@@ -87,7 +87,7 @@ export default function Home() {
               <span className="contact-detail-icon"><Mail size={16} /></span>
               <div>
                 <small>Direct Email</small>
-                <a href="mailto:hello@modernliving.example">hello@modernliving.example</a>
+                <a href="#contact-form">Send us an enquiry</a>
               </div>
             </div>
 
@@ -136,7 +136,7 @@ function ContactForm() {
 
   return (
     <div className="contact-card-wrap">
-      <form className="contact-form-pro" onSubmit={submit}>
+      <form id="contact-form" className="contact-form-pro" onSubmit={submit}>
         <div className="contact-form-head">
           <h3>Send us an enquiry</h3>
           <p>Share a few details and we will get back to you within 24 hours.</p>

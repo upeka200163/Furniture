@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { ArrowRight, Eye, EyeOff } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
+import api from '../api/axios'
 function AuthLayout({children}){return <main className="auth-wrap"><div className="auth-image"><img src="/assets/about-img.png" alt="A calm modern living space"/><div><p className="eyebrow">A HOME THAT FEELS LIKE YOU</p><h2>Thoughtful pieces.<br/><em>Meaningful living.</em></h2></div></div><div className="auth-panel">{children}</div></main>}
 export function SignIn(){const {signIn}=useAuth(),nav=useNavigate(),[email,setEmail]=useState(''),[password,setPassword]=useState(''),[show,setShow]=useState(false),[error,setError]=useState(''),[busy,setBusy]=useState(false)
  async function submit(e){e.preventDefault();setError('');setBusy(true);try{await signIn(email,password);nav('/account')}catch(err){setError(err.response?.data?.message||'Unable to sign in. Check your details and server connection.')}finally{setBusy(false)}}
@@ -13,8 +14,8 @@ export function SignUp(){const {signUp}=useAuth(),nav=useNavigate(),[form,setFor
 
 export function ForgotPassword(){
  const [email,setEmail]=useState(''),[code,setCode]=useState(''),[password,setPassword]=useState(''),[sent,setSent]=useState(false),[message,setMessage]=useState(''),[error,setError]=useState('')
- async function request(e){e.preventDefault();setError('');setMessage('');try{const {data}=await (await import('../api/axios')).default.post('/auth/forgot-password',{email});setSent(true);setMessage(data.message)}catch(err){setError(err.response?.data?.message||'Could not request reset code.')}}
- async function reset(e){e.preventDefault();setError('');setMessage('');try{const api=(await import('../api/axios')).default;const {data}=await api.post('/auth/reset-password',{email,code,password});setMessage(data.message);setSent(false)}catch(err){setError(err.response?.data?.message||'Could not reset password.')}}
+ async function request(e){e.preventDefault();setError('');setMessage('');try{const {data}=await api.post('/auth/forgot-password',{email});setSent(true);setMessage(data.message)}catch(err){setError(err.response?.data?.message||'Could not request reset code.')}}
+ async function reset(e){e.preventDefault();setError('');setMessage('');try{const {data}=await api.post('/auth/reset-password',{email,code,password});setMessage(data.message);setSent(false)}catch(err){setError(err.response?.data?.message||'Could not reset password.')}}
  return <main className="simple-auth"><div className="auth-card"><p className="eyebrow">ACCOUNT SUPPORT</p><h1>Reset your password.</h1>
  {!sent?<><p>Enter your account email address to receive a one-time reset code.</p><form onSubmit={request}><label>Email address<input type="email" required value={email} onChange={e=>setEmail(e.target.value)} placeholder="you@example.com"/></label><button className="btn dark full">Send reset code <ArrowRight size={17}/></button></form></>:<form onSubmit={reset}><p>Enter the 6-digit code sent to your email and choose a new password.</p><label>6-digit reset code<input inputMode="numeric" pattern="[0-9]{6}" maxLength="6" required value={code} onChange={e=>setCode(e.target.value)}/></label><label>New password<input type="password" minLength="8" required value={password} onChange={e=>setPassword(e.target.value)}/></label><button className="btn dark full">Update password <ArrowRight size={17}/></button></form>}
  {message&&<p className="success-message">{message}</p>}{error&&<p className="error-message">{error}</p>}<Link className="under-link" to="/signin">Back to sign in</Link></div></main>

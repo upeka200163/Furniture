@@ -44,8 +44,8 @@ Customers can explore furniture collections, browse product categories, inspect 
 
 | Category | Capabilities |
 | :--- | :--- |
-| **🛍️ Customer Experience** | Customer registration & secure login • Protected customer accounts • Browse collections & categories • Detailed product views & imagery • Shopping cart & wishlist management • Secure checkout • Cash on Delivery (COD) • PayHere online payments • Email-based password recovery • Order & stock management |
-| **⚙️ Admin Capabilities** | Protected administrator access • Add & manage furniture products • Product & category management • Monitor & manage customer orders • Inventory & stock management |
+| **🛍️ Customer Experience** | Customer registration & secure login • Protected customer accounts • Browse collections & categories • Product reviews & ratings • Search, sort & price filters • Shopping cart & wishlist management • Promo codes • Secure checkout • Cash on Delivery (COD) • PayHere online payments • Email-based password recovery • Order & stock management |
+| **⚙️ Admin Capabilities** | Protected administrator access • Add & manage furniture products • Product & category management • Sales analytics • Monitor & manage customer orders • Inventory, inquiry & newsletter management |
 | **🔐 Security & Payments** | JWT-based authentication • Protected customer & admin routes • PayHere hosted checkout • Server-to-server payment notification verification • Signature, amount & currency validation • 6-digit password reset code (hashed, 10-minute expiry) |
 
 ---
@@ -94,7 +94,7 @@ Furniture/
 
 ### Prerequisites
 
-- **Node.js** 18 or later (Node.js 20 LTS recommended)
+- **Node.js** 20.19 or later (Node.js 22 LTS recommended)
 - **npm**
 - **MongoDB** Community Server or MongoDB Atlas
 - **Git**
@@ -106,11 +106,8 @@ Furniture/
 git clone https://github.com/upeka200163/Furniture.git
 cd Furniture
 
-# Install root, backend, and frontend dependencies
+# Install root, backend, and frontend dependencies from the workspace lockfile
 npm install
-cd server && npm install
-cd ../client && npm install
-cd ..
 ```
 
 ### 2. Configure Environment Variables
@@ -166,7 +163,7 @@ Modern Living is deployed with decoupled frontend and backend hosting:
 | **Source Code** | GitHub | [https://github.com/upeka200163/Furniture](https://github.com/upeka200163/Furniture) |
 
 **Deployment Checklist:**
-- Point the frontend to the production backend API URL via environment configuration.
+- Set the frontend `VITE_API_URL` to the backend API base URL ending in `/api` (for example, `https://your-api-domain.com/api`).
 - Configure MongoDB Atlas (or another reachable MongoDB instance) for the deployed backend.
 - Add all required production environment variables in Netlify and Vercel.
 - Configure CORS on the backend to allow the deployed Netlify domain.
@@ -254,11 +251,7 @@ This repository is a development implementation and is not yet production-certif
 
 ## 🔮 Future Enhancements
 
-- Product reviews and ratings
-- Advanced product search and filtering
 - Customer order tracking and payment history
-- Discount codes and promotional campaigns
-- Enhanced administrator analytics dashboard
 - Personalized product recommendations
 - Improved mobile shopping experience
 

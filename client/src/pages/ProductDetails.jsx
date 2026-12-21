@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import {
-  Check,
   ChevronDown,
   Heart,
   Minus,
@@ -17,21 +16,11 @@ import ProductCard from '../components/ProductCard'
 import api from '../api/axios'
 import { resolveProductImage, handleProductImageError } from '../utils/productImage'
 
-const money = (n) => '$' + Number(n).toLocaleString('en-US')
-
-const getFallbackVariants = (product) => {
-  const baseStock = Number(product?.stock ?? 10)
-  return [
-    { name: 'Warm Sand', hex: '#d8cbb8', stock: baseStock },
-    { name: 'Dusty Blue', hex: '#5f8599', stock: Math.max(2, Math.floor(baseStock * 0.6)) },
-    { name: 'Charcoal', hex: '#3a3b36', stock: Math.max(0, baseStock > 6 ? 3 : 0) },
-    { name: 'Sage Green', hex: '#8b9882', stock: Math.max(1, Math.floor(baseStock * 0.4)) },
-  ]
-}
+const money = (n) => 'LKR ' + Number(n).toLocaleString('en-LK', { minimumFractionDigits: 2 })
 
 export default function ProductDetails() {
   const { id } = useParams()
-  const { products, addToCart, wishlist, toggleWishlist } = useShop()
+  const { products, addToCart, wishlist, toggleWishlist, catalogReady, loadingProducts } = useShop()
   const { showToast } = useToast()
   const p = products.find((x) => String(x._id) === id)
 
@@ -44,16 +33,9 @@ export default function ProductDetails() {
     : []
   const [activeImage, setActiveImage] = useState(mainImg)
 
-  // Variants (colors & stock) state
-  const variants = useMemo(() => {
-    if (!p) return []
-    if (Array.isArray(p.variants) && p.variants.length) return p.variants
-    return getFallbackVariants(p)
-  }, [p])
-  const [selectedColor, setSelectedColor] = useState(0)
-  const activeVariant = variants[selectedColor] || { name: 'Standard', hex: '#d8cbb8', stock: Number(p?.stock ?? 0) }
-  const isOutOfStock = Number(activeVariant.stock) <= 0
-  const isLowStock = Number(activeVariant.stock) > 0 && Number(activeVariant.stock) <= 4
+  const availableStock = Math.max(0, Number(p?.stock) || 0)
+  const isOutOfStock = availableStock <= 0
+  const isLowStock = availableStock > 0 && availableStock <= 4
 
   // Quantity & Accordion state
   const [qty, setQty] = useState(1)
@@ -68,17 +50,16 @@ export default function ProductDetails() {
 
   useEffect(() => {
     setActiveImage(mainImg)
-    setSelectedColor(0)
     setQty(1)
   }, [id, mainImg])
 
   useEffect(() => {
-    if (qty > activeVariant.stock && activeVariant.stock > 0) {
-      setQty(activeVariant.stock)
-    } else if (activeVariant.stock > 0 && qty < 1) {
+    if (qty > availableStock && availableStock > 0) {
+      setQty(availableStock)
+    } else if (availableStock > 0 && qty < 1) {
       setQty(1)
     }
-  }, [activeVariant.stock, qty])
+  }, [availableStock, qty])
 
   useEffect(() => {
     if (!id) return
@@ -221,12 +202,10 @@ export default function ProductDetails() {
           <b className="detail-price">{money(p.price)}</b>
           <p className="pd-desc">{p.description}</p>
 
-          {/* Color Variants & Live Stock */}
+          {/* Inventory is tracked per product; do not imply unconfigured variants. */}
           <div className="pd-variant-block">
             <div className="pd-variant-head">
-              <span>
-                Finish / Color: <strong>{activeVariant.name}</strong>
-              </span>
+              <span>Availability</span>
               <span
                 className={`pd-stock-badge ${
                   isOutOfStock ? 'out' : isLowStock ? 'low' : 'in'
@@ -236,30 +215,9 @@ export default function ProductDetails() {
                 {isOutOfStock
                   ? 'Out of stock'
                   : isLowStock
-                    ? `Low stock · ${activeVariant.stock} left`
-                    : `In stock · ${activeVariant.stock} available`}
+                    ? `Low stock · ${availableStock} left`
+                    : `In stock · ${availableStock} available`}
               </span>
-            </div>
-
-            <div className="pd-swatches">
-              {variants.map((variant, idx) => {
-                const active = idx === selectedColor
-                const out = Number(variant.stock) <= 0
-                return (
-                  <button
-                    key={variant.name}
-                    type="button"
-                    className={`pd-swatch ${active ? 'active' : ''} ${out ? 'out' : ''}`}
-                    onClick={() => setSelectedColor(idx)}
-                    title={`${variant.name}${out ? ' (Out of stock)' : ` (${variant.stock} left)`}`}
-                    aria-label={`Select color ${variant.name}`}
-                  >
-                    <span style={{ backgroundColor: variant.hex }}>
-                      {active && <Check size={12} color="#fff" strokeWidth={3} />}
-                    </span>
-                  </button>
-                )
-              })}
             </div>
           </div>
 
@@ -277,8 +235,8 @@ export default function ProductDetails() {
               <span>{isOutOfStock ? 0 : qty}</span>
               <button
                 type="button"
-                onClick={() => setQty((q) => Math.min(Number(activeVariant.stock), q + 1))}
-                disabled={isOutOfStock || qty >= Number(activeVariant.stock)}
+                onClick={() => setQty((q) => Math.min(availableStock, q + 1))}
+                disabled={isOutOfStock || qty >= availableStock}
                 aria-label="Increase quantity"
               >
                 <Plus size={14} />
@@ -289,9 +247,11 @@ export default function ProductDetails() {
               type="button"
               className="btn dark pd-add-btn"
               onClick={handleAddToBag}
-              disabled={isOutOfStock}
+              disabled={!catalogReady || isOutOfStock}
             >
-              {isOutOfStock ? 'Out of stock' : `Add to bag — ${money(Number(p.price) * qty)}`}
+              {!catalogReady
+                ? loadingProducts ? 'Loading inventory…' : 'Shopping unavailable'
+                : isOutOfStock ? 'Out of stock' : `Add to bag — ${money(Number(p.price) * qty)}`}
             </button>
           </div>
 
@@ -388,7 +348,7 @@ export default function ProductDetails() {
                       <span className="review-avatar">{(r.name || 'G')[0].toUpperCase()}</span>
                       <div>
                         <strong>{r.name}</strong>
-                        <small>Verified customer</small>
+                        <small>Customer review</small>
                       </div>
                     </div>
                     <div className="stars-row">

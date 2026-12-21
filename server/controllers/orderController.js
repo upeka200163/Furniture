@@ -1,19 +1,29 @@
 import crypto from 'node:crypto'
 import Order from '../models/Order.js'
 import Product from '../models/Product.js'
+import { calculateDiscount, findCoupon } from '../utils/coupons.js'
 
 const money = n => Number(n).toFixed(2)
 const md5 = s => crypto.createHash('md5').update(String(s)).digest('hex').toUpperCase()
+const errorStatus = error => error.status || (
+  error.name === 'ValidationError' || error.name === 'CastError' ? 400 :
+  error.code === 11000 ? 409 : 500
+)
 const payhereHash = (merchantId, orderId, amount, currency, secret) =>
   md5(`${merchantId}${orderId}${money(amount)}${currency}${md5(secret)}`)
 
-async function buildOrder(req, items, shippingAddress, paymentMethod) {
+async function buildOrder(req, items, shippingAddress, paymentMethod, couponCode) {
   if (!Array.isArray(items) || !items.length) throw Object.assign(new Error('Your cart is empty.'), {status:400})
   const required=['fullName','phone','address','city','postalCode']
   if (!shippingAddress || required.some(k=>!String(shippingAddress[k]||'').trim()))
     throw Object.assign(new Error('Complete all delivery details.'), {status:400})
+  const coupon = couponCode ? await findCoupon(couponCode) : null
+  if (coupon?.error) throw Object.assign(new Error(coupon.error), {status:400})
   const orderItems=[]; let totalPrice=0
   for (const item of items) {
+    if (!item || typeof item !== 'object' || !item.product) {
+      throw Object.assign(new Error('One or more products are invalid.'), {status:400})
+    }
     const product=await Product.findOne({_id:item.product,isActive:true})
     const quantity=Number(item.quantity)
     if (!product || !Number.isInteger(quantity) || quantity<1) throw Object.assign(new Error('One or more products are invalid.'),{status:400})
@@ -29,7 +39,19 @@ async function buildOrder(req, items, shippingAddress, paymentMethod) {
       if (!result.modifiedCount) throw Object.assign(new Error(`Insufficient stock for ${item.name}.`),{status:409})
       reserved.push(item)
     }
-    return await Order.create({user:req.user._id,items:orderItems,shippingAddress,totalPrice,currency:'LKR',paymentMethod})
+    const discountAmount = coupon ? calculateDiscount(totalPrice, coupon.discountPercent) : 0
+    return await Order.create({
+      user: req.user._id,
+      items: orderItems,
+      shippingAddress,
+      subtotal: totalPrice,
+      discountAmount,
+      couponCode: coupon?.code,
+      discountPercent: coupon?.discountPercent,
+      totalPrice: Math.max(0, Math.round((totalPrice - discountAmount + Number.EPSILON) * 100) / 100),
+      currency: 'LKR',
+      paymentMethod,
+    })
   } catch (e) {
     for (const item of reserved) await Product.updateOne({_id:item.product},{$inc:{stock:item.quantity}})
     throw e
@@ -37,20 +59,26 @@ async function buildOrder(req, items, shippingAddress, paymentMethod) {
 }
 
 export async function createOrder(req,res){
- try { const order=await buildOrder(req,req.body.items,req.body.shippingAddress,'Cash on delivery'); res.status(201).json({order}) }
- catch(e){res.status(e.status||500).json({message:e.message||'Could not place order.'})}
+ try {
+  const body=req.body||{}
+  const order=await buildOrder(req,body.items,body.shippingAddress,'Cash on delivery',body.couponCode)
+  res.status(201).json({order})
+ } catch(e) {
+  const status=errorStatus(e)
+  res.status(status).json({message:status>=500?'Could not place order.':e.message||'Invalid order details.'})
+ }
 }
 
 export async function createPayHereCheckout(req,res) {
   try {
-    const {items,shippingAddress}=req.body
+    const {items,shippingAddress,couponCode}=req.body||{}
     const merchantId=process.env.PAYHERE_MERCHANT_ID
     const merchantSecret=process.env.PAYHERE_MERCHANT_SECRET
     const publicUrl=process.env.SERVER_PUBLIC_URL
     const clientUrl=process.env.CLIENT_URL?.split(',')[0]
     if (!merchantId || !merchantSecret || !publicUrl || !clientUrl)
       return res.status(503).json({message:'PayHere is not configured. Add the PayHere credentials and public server URL to server/.env.'})
-    const order=await buildOrder(req,items,shippingAddress,'PayHere')
+    const order=await buildOrder(req,items,shippingAddress,'PayHere',couponCode)
     const [firstName,...lastParts]=String(order.shippingAddress.fullName).trim().split(/\s+/)
     const amount=money(order.totalPrice)
     const payload={
@@ -64,7 +92,10 @@ export async function createPayHereCheckout(req,res) {
       currency:'LKR',amount,hash:payhereHash(merchantId,String(order._id),amount,'LKR',merchantSecret)
     }
     res.status(201).json({paymentUrl:process.env.PAYHERE_SANDBOX==='false'?'https://www.payhere.lk/pay/checkout':'https://sandbox.payhere.lk/pay/checkout',payload,orderId:order._id})
-  } catch(e) { res.status(e.status||500).json({message:e.message||'Could not create checkout.'}) }
+  } catch(e) {
+    const status=errorStatus(e)
+    res.status(status).json({message:status>=500?'Could not create checkout.':e.message||'Invalid order details.'})
+  }
 }
 
 export async function payhereNotify(req,res) {
@@ -91,7 +122,10 @@ export async function payhereNotify(req,res) {
     }
     await order.save()
     res.status(200).send('OK')
-  } catch(e) { console.error('PayHere notification error:',e); res.status(500).send('Notification processing failed') }
+  } catch(e) {
+    console.error('PayHere notification error:',e)
+    res.status(errorStatus(e)).send(errorStatus(e)>=500?'Notification processing failed':e.message)
+  }
 }
 
 export async function getOrderPaymentStatus(req,res) {

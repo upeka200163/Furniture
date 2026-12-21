@@ -11,17 +11,18 @@ import {
   getOrderPaymentStatus,
 } from '../controllers/orderController.js'
 import { protect, adminOnly } from '../middleware/authMiddleware.js'
+import asyncHandler from '../utils/asyncHandler.js'
 
 const router = Router()
 
 router.post('/payhere/notify', payhereNotify) // Public PayHere server-to-server callback
 router.post('/', protect, createOrder)
 router.post('/checkout/payhere', protect, createPayHereCheckout)
-router.get('/payment/:id', protect, getOrderPaymentStatus)
-router.get('/my', protect, myOrders)
+router.get('/payment/:id', protect, asyncHandler(getOrderPaymentStatus))
+router.get('/my', protect, asyncHandler(myOrders))
 
 // GET /api/orders/:id/invoice — Download PDF Invoice
-router.get('/:id/invoice', protect, async (req, res) => {
+router.get('/:id/invoice', protect, asyncHandler(async (req, res) => {
   try {
     const order = await Order.findById(req.params.id).populate('items.product')
     if (!order) return res.status(404).json({ message: 'Order not found.' })
@@ -73,6 +74,12 @@ router.get('/:id/invoice', protect, async (req, res) => {
     })
 
     doc.moveDown(1.5)
+      if (Number(order.discountAmount) > 0) {
+        doc.fontSize(10).fillColor('#555')
+          .text(`Subtotal: LKR ${Number(order.subtotal || 0).toLocaleString('en-LK', { minimumFractionDigits: 2 })}`, { align: 'right' })
+          .text(`Discount${order.couponCode ? ` (${order.couponCode})` : ''}: - LKR ${Number(order.discountAmount).toLocaleString('en-LK', { minimumFractionDigits: 2 })}`, { align: 'right' })
+        doc.moveDown(0.5)
+      }
     doc.fontSize(13).fillColor('#24231f')
       .text(`Total: LKR ${Number(order.totalPrice || 0).toLocaleString('en-LK', { minimumFractionDigits: 2 })}`, { align: 'right' })
 
@@ -83,9 +90,9 @@ router.get('/:id/invoice', protect, async (req, res) => {
     console.error('Invoice PDF error:', err)
     res.status(500).json({ message: 'Failed to generate invoice.' })
   }
-})
+}))
 
-router.get('/', protect, adminOnly, allOrders)
-router.patch('/:id/status', protect, adminOnly, updateOrderStatus)
+router.get('/', protect, adminOnly, asyncHandler(allOrders))
+router.patch('/:id/status', protect, adminOnly, asyncHandler(updateOrderStatus))
 
 export default router
