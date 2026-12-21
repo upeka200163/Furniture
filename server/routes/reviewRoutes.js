@@ -1,4 +1,5 @@
 import express from "express";
+import mongoose from "mongoose";
 import Review from "../models/Review.js";
 
 const router = express.Router();
@@ -20,7 +21,19 @@ router.get("/:productId", async (req, res) => {
 router.post("/", async (req, res) => {
   try {
     const { productId, name, rating, comment } = req.body;
-    if (!productId || !name?.trim() || !comment?.trim() || !rating) {
+    if (
+      !productId ||
+      !mongoose.isValidObjectId(productId) ||
+      typeof name !== 'string' ||
+      !name.trim() ||
+      name.trim().length > 80 ||
+      typeof comment !== 'string' ||
+      !comment.trim() ||
+      comment.trim().length > 2000 ||
+      !Number.isInteger(Number(rating)) ||
+      Number(rating) < 1 ||
+      Number(rating) > 5
+    ) {
       return res.status(400).json({ message: "Please fill all review fields." });
     }
     const review = await Review.create({
