@@ -81,6 +81,24 @@ test('invalid reviews are rejected before database access', async () => {
  assert.equal(response.status, 400)
 })
 
+test('newsletter rejects non-string email before database access', async () => {
+ const response = await fetch(`${baseUrl}/api/newsletter`, {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({ email: 123 }),
+ })
+ assert.equal(response.status, 400)
+})
+
+test('inquiries reject malformed contact fields before database access', async () => {
+ const response = await fetch(`${baseUrl}/api/inquiries`, {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({ name: {}, email: 'not-an-email', topic: 'Support', message: 'A valid message' }),
+ })
+ assert.equal(response.status, 400)
+})
+
 test('protected order routes require authentication', async () => {
  const response = await fetch(`${baseUrl}/api/orders/my`)
  assert.equal(response.status, 401)

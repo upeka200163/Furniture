@@ -7,7 +7,8 @@ const router = express.Router();
 // Public: POST /api/newsletter
 router.post("/", async (req, res) => {
   try {
-    const email = (req.body.email || "").trim().toLowerCase();
+    const rawEmail = req.body?.email;
+    const email = typeof rawEmail === "string" ? rawEmail.trim().toLowerCase() : "";
 
     if (!email || !/^\S+@\S+\.\S+$/.test(email)) {
       return res.status(400).json({ message: "Please enter a valid email address." });
